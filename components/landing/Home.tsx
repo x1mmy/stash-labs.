@@ -50,14 +50,14 @@ export function HomeHero() {
       <div className="shell grid grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-center gap-[clamp(32px,5vw,80px)] py-[clamp(56px,8vw,112px)] max-[760px]:grid-cols-1">
         <div className="flex flex-col gap-7">
           <div className="font-mono text-xs uppercase tracking-[.08em] text-ink-2">
-            Sydney engineers, on site
+            Western Sydney engineers, on site
           </div>
           <h1 className="m-0 text-balance font-display text-[clamp(38px,5.4vw,72px)] font-medium leading-[1.02] tracking-[-.035em]">
             We find the hours your business loses to admin, and get them back
             <span className="text-accent">.</span>
           </h1>
           <p className="m-0 max-w-[50ch] text-pretty text-[clamp(17px,1.4vw,19px)] text-ink-2">
-            We sit with your team, find the hours your business loses to admin, and get them back by connecting the tools you already pay for. Hours Check for the written report. TimeTally for digital timesheets. No new platform. No lock-in.
+            Your tools don&apos;t talk to each other, so your team fills the gap with spreadsheets, double entry and Friday-night catch-ups. We sit with them, find where the hours go, and connect what you&apos;ve already got. No new platform. No lock-in.
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <a
@@ -119,7 +119,7 @@ export function Familiar() {
         <FigureFrame
           name="riffle"
           label="A tray of cards: the paperwork pile"
-          caption="fig. 02 — Stash Labs connects what you already have. So the next app you buy actually gets used."
+          caption="fig. 02 — Good businesses shouldn't lose time or money because nobody connected the plumbing."
         />
       </div>
     </section>
@@ -338,12 +338,12 @@ export function Who() {
             <span>Who we are</span>
           </div>
           <h2 className={h2}>
-            Three Sydney engineers across business systems, web, and hardware.
+            Three engineers from Western Sydney.
           </h2>
         </div>
         <div className="flex flex-col justify-end gap-7">
           <p className="m-0 max-w-[40ch] text-[clamp(17px,1.5vw,20px)] text-ink-2">
-            We started Stash Labs to build the tech we wished existed.
+            We started Stash Labs because we kept seeing the same thing. Business owners losing hours every week to admin that should run itself. Not because they&apos;re doing anything wrong, but because nobody ever sat down and connected what they already had.
           </p>
           <p className="m-0 max-w-[40ch] text-[clamp(17px,1.5vw,20px)] text-ink-2">
             We&apos;re new, and we run Stash Labs alongside our day jobs. So we take on a few clients at a time, and each one gets us, not a junior.

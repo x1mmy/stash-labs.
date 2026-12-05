@@ -19,10 +19,7 @@ export const organizationJsonLd = {
     areaServed: 'AU',
     availableLanguage: ['English'],
   },
-  sameAs: [
-    'https://www.linkedin.com/company/stash-labs/',
-    'https://www.instagram.com/stash.labs/',
-  ],
+  sameAs: ['https://www.instagram.com/stash.labs/'],
   email: 'team@stashlabs.com.au',
   foundingDate: '2024',
   numberOfEmployees: { '@type': 'QuantitativeValue', value: 3 },
