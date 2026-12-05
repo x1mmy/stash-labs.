@@ -91,7 +91,13 @@ export function BookForm() {
       </label>
       <label className="flex flex-col gap-2">
         <span className={labelClass}>What&apos;s eating your time?</span>
-        <textarea name="message" required rows={5} className={fieldClass} />
+        <textarea
+          name="message"
+          required
+          rows={5}
+          placeholder="e.g. Timesheets retyped every Friday. Invoices nobody's sure have been paid. The spreadsheet only one person understands."
+          className={`${fieldClass} placeholder:text-ink-3`}
+        />
       </label>
       <label className="absolute left-[-9999px] h-px w-px overflow-hidden" aria-hidden="true">
         Company

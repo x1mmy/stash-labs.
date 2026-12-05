@@ -9,7 +9,7 @@ export function SiteFooter() {
         <div className="flex flex-wrap gap-x-3.5 gap-y-1.5">
           <span>© {year} Stash Labs</span>
           <span>·</span>
-          <span>Sydney</span>
+          <span>Western Sydney</span>
           <span>·</span>
           <span>ABN 84 646 997 633</span>
           <span>·</span>
@@ -28,14 +28,6 @@ export function SiteFooter() {
             className="text-ink-3 hover:text-ink"
           >
             TimeTally
-          </a>
-          <a
-            href="https://www.linkedin.com/company/stash-labs/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-ink-3 hover:text-ink"
-          >
-            LinkedIn
           </a>
           <a
             href="https://www.instagram.com/stash.labs/"

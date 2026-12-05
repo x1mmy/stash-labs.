@@ -1,7 +1,7 @@
 /** The one source for the contact card: the popup, /card, and the .vcf file. */
 export const CARD = {
   name: 'Stash Labs',
-  tagline: 'Sydney engineers, on site',
+  tagline: 'Western Sydney engineers, on site',
   blurb:
     'We sit with your team, find where the hours go, and connect the tools you already pay for.',
   email: 'team@stashlabs.com.au',
@@ -13,7 +13,6 @@ export const CARD = {
   region: 'NSW',
   country: 'Australia',
   socials: [
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/company/stash-labs/' },
     { label: 'Instagram', url: 'https://www.instagram.com/stash.labs/' },
   ],
 };
