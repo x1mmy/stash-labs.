@@ -17,6 +17,12 @@ const FAMILIAR = [
   ['e.', 'Paying for software nobody fully uses'],
 ];
 
+const CHECK_GETS = [
+  'Where your hours go',
+  'Which tools need connecting',
+  'A written report, no obligation',
+];
+
 const STEPS = [
   ['01', 'We show up.', 'A few hours on site, watching how the work really gets done.'],
   ['02', 'We map it.', 'A plain-English map of your systems, where the hours leak, and what fixing it is worth. Before you spend a cent on a build.'],
@@ -57,14 +63,27 @@ export function HomeHero() {
             <span className="text-accent">.</span>
           </h1>
           <p className="m-0 max-w-[50ch] text-pretty text-[clamp(17px,1.4vw,19px)] text-ink-2">
-            Your tools don&apos;t talk to each other, so your team fills the gap with spreadsheets, double entry and Friday-night catch-ups. We sit with them, find where the hours go, and connect what you&apos;ve already got. No new platform. No lock-in.
+            We connect your business systems, build custom software and design websites. Your tools don&apos;t talk to each other, so your team fills the gap with spreadsheets, double entry and Friday-night catch-ups. We sit with them, find where the hours go, and connect what you&apos;ve already got. No new platform. No lock-in.
           </p>
+          <div className="flex flex-col gap-2">
+            <div className="font-mono text-xs uppercase tracking-[.08em] text-ink-2">
+              The free Hours Check shows you
+            </div>
+            <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[clamp(16px,1.3vw,18px)]">
+              {CHECK_GETS.map((item) => (
+                <li key={item} className="flex gap-2.5">
+                  <span aria-hidden="true" className="text-accent">→</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="flex flex-wrap items-center gap-5">
             <a
               href="#book"
               className="cta inline-flex items-center gap-3 rounded-[2px] bg-accent px-6 py-4 text-base font-semibold text-accent-ink"
             >
-              Book a free Hours Check <span aria-hidden="true">→</span>
+              Show me my lost hours, free <span aria-hidden="true">→</span>
             </a>
             <a
               href="#how"
@@ -346,13 +365,13 @@ export function Who() {
             We started Stash Labs because we kept seeing the same thing. Business owners losing hours every week to admin that should run itself. Not because they&apos;re doing anything wrong, but because nobody ever sat down and connected what they already had.
           </p>
           <p className="m-0 max-w-[40ch] text-[clamp(17px,1.5vw,20px)] text-ink-2">
-            We&apos;re new, and we run Stash Labs alongside our day jobs. So we take on a few clients at a time, and each one gets us, not a junior.
+            We take on a few clients at a time, so each one gets us, not a junior.
           </p>
           <div className="flex flex-col border-b border-line font-mono text-[13px]">
             {[
               ['Business systems', '01'],
-              ['Web', '02'],
-              ['Hardware', '03'],
+              ['Custom software', '02'],
+              ['Websites', '03'],
             ].map(([label, num]) => (
               <div
                 key={num}
