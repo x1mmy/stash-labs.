@@ -28,5 +28,5 @@ test('the real globals.css parses and both themes define every token', () => {
   const rows = readTokens();
   assert.ok(rows.length >= 10, `expected the full palette, got ${rows.length}`);
   assert.ok(rows.every((r) => r.paper && r.ink));
-  assert.equal(rows.find((r) => r.name === 'accent')?.paper, '#e5522a');
+  assert.equal(rows.find((r) => r.name === 'accent')?.paper, '#b83f1d');
 });
