@@ -77,20 +77,11 @@ export const metadata: Metadata = {
     siteName: "Stash Labs",
     locale: "en_AU",
     type: "website",
-    images: [
-      {
-        url: "/android-chrome-512x512.png",
-        width: 512,
-        height: 512,
-        alt: "Stash Labs",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/android-chrome-512x512.png"],
   },
   robots: {
     index: true,
