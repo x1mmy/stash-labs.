@@ -9,3 +9,8 @@ test('home title and description fit search snippets and lead with the category'
   assert.doesNotMatch(SITE_DESCRIPTION, /TimeTally/);
   assert.match(SITE_TITLE, /Western Sydney/);
 });
+
+test('description leads with business systems, not custom software or websites', () => {
+  assert.match(SITE_DESCRIPTION.split('.')[0], /business systems/);
+  assert.doesNotMatch(SITE_DESCRIPTION, /custom software|websites/i);
+});
