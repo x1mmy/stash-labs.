@@ -14,3 +14,8 @@ test('description leads with business systems, not custom software or websites',
   assert.match(SITE_DESCRIPTION.split('.')[0], /business systems/);
   assert.doesNotMatch(SITE_DESCRIPTION, /custom software|websites/i);
 });
+
+test('title leads with business systems and differs from the business-systems service page', () => {
+  assert.match(SITE_TITLE, /^Business Systems/);
+  assert.notEqual(SITE_TITLE, 'Business Systems Integration, Western Sydney | Stash Labs');
+});
