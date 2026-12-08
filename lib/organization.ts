@@ -1,11 +1,12 @@
+import { SITE_DESCRIPTION } from './seo.ts';
+
 export const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Stash Labs',
   url: 'https://www.stashlabs.com.au',
   logo: 'https://www.stashlabs.com.au/android-chrome-512x512.png',
-  description:
-    'Stash Labs finds the hours Australian businesses lose to admin, and gets them back. Hours Check is a free written report. TimeTally is digital timesheets.',
+  description: SITE_DESCRIPTION,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Sydney',

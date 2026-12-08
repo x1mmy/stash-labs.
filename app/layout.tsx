@@ -11,6 +11,7 @@ import Script from "next/script";
 import "./globals.css";
 import { StructuredData } from "@/components/StructuredData";
 import { Intro } from "@/components/Intro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 
 const epilogue = Epilogue({
   subsets: ["latin"],
@@ -55,24 +56,12 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const title =
-  "Stash Labs | Hours Check and TimeTally for Australian businesses";
-const description =
-  "Stash Labs finds the hours your business loses to admin, and gets them back. Hours Check is a free written report. TimeTally is digital timesheets for Australian businesses.";
+const title = SITE_TITLE;
+const description = SITE_DESCRIPTION;
 
 export const metadata: Metadata = {
   title,
   description,
-  keywords: [
-    "Stash Labs",
-    "TimeTally",
-    "Australian SaaS",
-    "SMB software",
-    "payroll software",
-    "Hours Check",
-    "Sydney software studio",
-    "small business websites",
-  ],
   authors: [{ name: "Stash Labs" }],
   creator: "Stash Labs",
   publisher: "Stash Labs",

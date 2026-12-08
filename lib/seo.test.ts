@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { SITE_DESCRIPTION, SITE_TITLE } from './seo.ts';
+
+test('home title and description fit search snippets and lead with the category', () => {
+  assert.ok(SITE_TITLE.length <= 60);
+  assert.ok(SITE_DESCRIPTION.length <= 155);
+  assert.doesNotMatch(SITE_TITLE, /TimeTally/);
+  assert.doesNotMatch(SITE_DESCRIPTION, /TimeTally/);
+  assert.match(SITE_TITLE, /Western Sydney/);
+});
