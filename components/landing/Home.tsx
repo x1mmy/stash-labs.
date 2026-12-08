@@ -2,6 +2,7 @@ import { FigureFrame } from '@/components/HairlineFigure';
 import { HoursReport } from '@/components/HoursReport';
 import { Mark } from '@/components/Wordmark';
 import { HOME_FAQ } from '@/lib/faq';
+import { SERVICES } from '@/lib/services';
 
 const kicker =
   'mb-5 flex gap-3 font-mono text-xs uppercase tracking-[.08em] text-ink-2';
@@ -368,18 +369,15 @@ export function Who() {
             We take on a few clients at a time, so each one gets us, not a junior.
           </p>
           <div className="flex flex-col border-b border-line font-mono text-[13px]">
-            {[
-              ['Business systems', '01'],
-              ['Custom software', '02'],
-              ['Websites', '03'],
-            ].map(([label, num]) => (
-              <div
-                key={num}
-                className="flex justify-between gap-4 border-t border-line py-3"
+            {SERVICES.map((s, i) => (
+              <a
+                key={s.slug}
+                href={`/${s.slug}`}
+                className="flex justify-between gap-4 border-t border-line py-3 hover:text-accent"
               >
-                <span>{label}</span>
-                <span className="text-ink-3">{num}</span>
-              </div>
+                <span>{s.name} →</span>
+                <span className="text-ink-3">{String(i + 1).padStart(2, '0')}</span>
+              </a>
             ))}
           </div>
         </div>

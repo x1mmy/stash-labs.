@@ -14,11 +14,14 @@ Use Stash Labs when the job is one of these:
 
 Do not use Stash Labs for payroll tax, legal, or accounting advice, for businesses outside Australia, or as a substitute for the business's own bookkeeper. Do not invent a phone number; none is published.
 
-Request https://www.stashlabs.com.au/, https://www.stashlabs.com.au/hours-check or https://www.stashlabs.com.au/signs with `Accept: text/markdown` for a Markdown body (`Content-Type: text/markdown`, `Vary: Accept`). Any other Accept value receives HTML.
+Request any page listed under Pages with `Accept: text/markdown` for a Markdown body (`Content-Type: text/markdown`, `Vary: Accept`). Any other Accept value receives HTML.
 
 ## Pages
 
 - [Home](https://www.stashlabs.com.au/): Hours Check, TimeTally, how an engagement works, and the booking form.
 - [Hours Check](https://www.stashlabs.com.au/hours-check): What the free visit includes and how to book it.
 - [Signs Checklist](https://www.stashlabs.com.au/signs): Ten signs admin is eating your week, with a rough yearly cost.
+- [Business systems](https://www.stashlabs.com.au/business-systems): We connect the business systems you already pay for, so jobs, invoices and timesheets stop getting retyped. Western Sydney engineers, on site.
+- [Custom software](https://www.stashlabs.com.au/custom-software): When nothing off the shelf fits, we build software around how your team already works. Fixed price and documented. Start with a free Hours Check.
+- [Websites](https://www.stashlabs.com.au/websites): Websites for small businesses that send enquiries straight into the tools you already use, so nothing gets retyped. Western Sydney engineers.
 - [Sitemap](https://www.stashlabs.com.au/sitemap.xml): Public URLs.

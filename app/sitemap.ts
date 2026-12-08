@@ -1,4 +1,5 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { SERVICES } from '../lib/services.ts';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.stashlabs.com.au';
@@ -22,5 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    ...SERVICES.map((s) => ({
+      url: `${baseUrl}/${s.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
   ];
 }

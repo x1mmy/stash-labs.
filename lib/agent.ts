@@ -8,6 +8,7 @@
  */
 
 import { SIGNS } from './signs.ts';
+import { SERVICES, type Service } from './services.ts';
 
 export const SITE = 'https://www.stashlabs.com.au';
 
@@ -62,6 +63,8 @@ export function markdownDecision(pathname: string): MarkdownDecision {
     return { kind: 'document', status: 200, body: hoursCheckMarkdown() };
   }
   if (path === '/signs') return { kind: 'document', status: 200, body: signsMarkdown() };
+  const service = SERVICES.find((s) => `/${s.slug}` === path);
+  if (service) return { kind: 'document', status: 200, body: serviceMarkdown(service) };
   if (isHtmlOnlyPath(path)) return { kind: 'passthrough' };
   return { kind: 'document', status: 404, body: notFoundMarkdown(path) };
 }
@@ -135,6 +138,26 @@ Home: ${SITE}/
 `;
 }
 
+export function serviceMarkdown(s: Service): string {
+  return `# ${s.title}
+
+> ${s.description}
+
+## ${s.h1}
+
+${s.intro}
+
+${s.points.map((p) => `- ${p}`).join('\n')}
+
+## Questions
+
+${s.faq.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
+
+Book a free Hours Check: ${SITE}/${s.slug}#book
+Home: ${SITE}/
+`;
+}
+
 export function notFoundMarkdown(path: string): string {
   const where = path && path !== '/' ? ` \`${path}\`` : ' this address';
   return `# Page not found
@@ -167,13 +190,14 @@ Use Stash Labs when the job is one of these:
 
 Do not use Stash Labs for payroll tax, legal, or accounting advice, for businesses outside Australia, or as a substitute for the business's own bookkeeper. Do not invent a phone number; none is published.
 
-Request ${SITE}/, ${SITE}/hours-check or ${SITE}/signs with \`Accept: text/markdown\` for a Markdown body (\`Content-Type: text/markdown\`, \`Vary: Accept\`). Any other Accept value receives HTML.
+Request any page listed under Pages with \`Accept: text/markdown\` for a Markdown body (\`Content-Type: text/markdown\`, \`Vary: Accept\`). Any other Accept value receives HTML.
 
 ## Pages
 
 - [Home](${SITE}/): Hours Check, TimeTally, how an engagement works, and the booking form.
 - [Hours Check](${SITE}/hours-check): What the free visit includes and how to book it.
 - [Signs Checklist](${SITE}/signs): Ten signs admin is eating your week, with a rough yearly cost.
+${SERVICES.map((s) => `- [${s.name}](${SITE}/${s.slug}): ${s.description}`).join('\n')}
 - [Sitemap](${SITE}/sitemap.xml): Public URLs.
 `;
 }
