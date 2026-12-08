@@ -1,5 +1,6 @@
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { MobileBookBar } from '@/components/MobileBookBar';
 import { BookSection } from '@/components/BookForm';
 import {
   Familiar,
@@ -35,6 +36,7 @@ export default function Home() {
         <BookSection />
       </main>
       <SiteFooter />
+      <MobileBookBar />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(HOME_FAQ)) }}
