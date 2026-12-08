@@ -30,3 +30,20 @@ test('every service is in the sitemap, served as Markdown and listed for agents'
     assert.match(llmsTxt(), new RegExp(`/${s.slug}\\)`));
   }
 });
+
+test('service pages keep the site share card and get their own X title', async () => {
+  const { serviceMetadata } = await import('./services.ts');
+  for (const s of SERVICES) {
+    const m = serviceMetadata(s.slug);
+    const og = m.openGraph as Record<string, unknown>;
+    assert.equal(og.siteName, 'Stash Labs');
+    assert.equal(og.locale, 'en_AU');
+    assert.equal(og.type, 'website');
+    assert.equal((og.images as { url: string }[])[0].url, '/opengraph-image');
+    const tw = m.twitter as Record<string, unknown>;
+    assert.equal(tw.card, 'summary_large_image');
+    assert.equal(tw.title, s.title);
+    assert.equal(tw.description, s.description);
+    assert.equal((tw.images as string[])[0], '/twitter-image');
+  }
+});

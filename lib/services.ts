@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { Faq } from './faq.ts';
 
 export type Service = {
@@ -105,3 +106,24 @@ export const SERVICES: Service[] = [
     ],
   },
 ];
+
+/** A page-level openGraph replaces the layout's whole object, so repeat the site fields and the share image. */
+export function serviceMetadata(slug: string): Metadata {
+  const s = SERVICES.find((x) => x.slug === slug)!;
+  const { title, description } = s;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/${slug}` },
+    openGraph: {
+      title,
+      description,
+      url: `/${slug}`,
+      siteName: 'Stash Labs',
+      locale: 'en_AU',
+      type: 'website',
+      images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Stash Labs: business systems for Western Sydney businesses' }],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: ['/twitter-image'] },
+  };
+}

@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { BookSection } from '@/components/BookForm';
@@ -6,15 +5,7 @@ import { MobileBookBar } from '@/components/MobileBookBar';
 import { faqJsonLd } from '@/lib/faq';
 import { SERVICES, type Service } from '@/lib/services';
 
-export function serviceMetadata(slug: string): Metadata {
-  const s = SERVICES.find((x) => x.slug === slug)!;
-  return {
-    title: s.title,
-    description: s.description,
-    alternates: { canonical: `/${s.slug}` },
-    openGraph: { title: s.title, description: s.description, url: `/${s.slug}` },
-  };
-}
+export { serviceMetadata } from '@/lib/services';
 
 const NAV = [
   { href: '/#how', label: 'How we work' },

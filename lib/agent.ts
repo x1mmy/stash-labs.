@@ -8,6 +8,7 @@
  */
 
 import { SIGNS } from './signs.ts';
+import { HOME_FAQ } from './faq.ts';
 import { SERVICES, type Service } from './services.ts';
 
 export const SITE = 'https://www.stashlabs.com.au';
@@ -72,7 +73,7 @@ export function markdownDecision(pathname: string): MarkdownDecision {
 export function homepageMarkdown(): string {
   return `# Stash Labs
 
-> Stash Labs finds the hours your business loses to admin, and gets them back. Hours Check is the free written report. TimeTally is digital timesheets for Australian businesses.
+> Stash Labs connects the business systems small businesses already pay for, so they get back the hours lost to repeated admin. Hours Check is the free written report. TimeTally is digital timesheets for Australian businesses.
 
 Western Sydney engineers, on site anywhere in Sydney. We connect your business systems, build custom software and design websites. We sit with your team, find the hours your business loses to admin, and get them back by connecting the tools you already pay for. No new platform. No lock-in.
 
@@ -91,6 +92,16 @@ After the build we stay on. Something breaks, or the business changes, and we al
 A free Hours Check, on site or on a call, ends with a written report that puts a dollar figure on the hours you lose to admin. The Hours Check and the written report are free. A build, if you want one, is a fixed price from that report.
 
 Details: ${SITE}/hours-check
+
+## Services
+
+${SERVICES.map((s) => `- ${s.name}: ${s.description} ${SITE}/${s.slug}`).join('\n')}
+
+Not sure where the hours go? Tick the signs that apply: ${SITE}/signs
+
+## Questions
+
+${HOME_FAQ.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
 
 ## TimeTally
 

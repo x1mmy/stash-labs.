@@ -94,3 +94,16 @@ test('llms.txt names the services and the place', () => {
   assert.match(llmsTxt(), /websites/i);
   assert.match(llmsTxt(), /\/signs/);
 });
+
+test('homepage Markdown carries the FAQ, links every service and /signs, and leads with business systems', async () => {
+  const { HOME_FAQ } = await import('./faq.ts');
+  const { SERVICES } = await import('./services.ts');
+  const md = homepageMarkdown();
+  for (const [q, a] of HOME_FAQ) {
+    assert.ok(md.includes(q), q);
+    assert.ok(md.includes(a), a);
+  }
+  for (const s of SERVICES) assert.ok(md.includes(`/${s.slug}`), s.slug);
+  assert.ok(md.includes('/signs'));
+  assert.match(md.split('\n').find((l) => l.startsWith('>'))!, /business systems/);
+});
