@@ -1,5 +1,7 @@
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { MobileBookBar } from '@/components/MobileBookBar';
+import { CostCalculator } from '@/components/landing/CostCalculator';
 import { BookSection } from '@/components/BookForm';
 import {
   Familiar,
@@ -11,6 +13,7 @@ import {
   StayOn,
   Who,
 } from '@/components/landing/Home';
+import { HOME_FAQ, faqJsonLd } from '@/lib/faq';
 
 const NAV = [
   { href: '#how', label: 'How we work' },
@@ -24,6 +27,7 @@ export default function Home() {
       <SiteHeader logoHref="#top" links={NAV} />
       <main>
         <HomeHero />
+        <CostCalculator />
         <Familiar />
         <HowWeWork />
         <StayOn />
@@ -34,6 +38,11 @@ export default function Home() {
         <BookSection />
       </main>
       <SiteFooter />
+      <MobileBookBar />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(HOME_FAQ)) }}
+      />
     </>
   );
 }

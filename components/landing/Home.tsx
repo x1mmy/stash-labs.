@@ -1,6 +1,8 @@
 import { FigureFrame } from '@/components/HairlineFigure';
 import { HoursReport } from '@/components/HoursReport';
 import { Mark } from '@/components/Wordmark';
+import { HOME_FAQ } from '@/lib/faq';
+import { SERVICES } from '@/lib/services';
 
 const kicker =
   'mb-5 flex gap-3 font-mono text-xs uppercase tracking-[.08em] text-ink-2';
@@ -15,6 +17,12 @@ const FAMILIAR = [
   ['c.', "Chasing invoices because nobody's sure what's been paid"],
   ['d.', '"Only Sarah knows how that spreadsheet works"'],
   ['e.', 'Paying for software nobody fully uses'],
+];
+
+const CHECK_GETS = [
+  'Where your hours go',
+  'Which tools need connecting',
+  'A written report, no obligation',
 ];
 
 const STEPS = [
@@ -37,13 +45,6 @@ const RULES = [
   "Everything documented and handed over, so you're never stuck with us.",
 ];
 
-const QUESTIONS = [
-  ['Do we have to switch software?', "Almost never. We work with what you've got."],
-  ['What does it cost?', 'The Hours Check and the written report are free. If you want something built, we quote a fixed price from the report. Half is paid to start and half once it\'s running smoothly.'],
-  ['What if something breaks later?', 'Our monthly support plans cover it.'],
-  ['Who can see our data?', 'Everything runs in accounts you own. We never use personal logins.'],
-];
-
 export function HomeHero() {
   return (
     <section id="top" data-plate="bg" className="border-b border-line">
@@ -57,14 +58,27 @@ export function HomeHero() {
             <span className="text-accent">.</span>
           </h1>
           <p className="m-0 max-w-[50ch] text-pretty text-[clamp(17px,1.4vw,19px)] text-ink-2">
-            Your tools don&apos;t talk to each other, so your team fills the gap with spreadsheets, double entry and Friday-night catch-ups. We sit with them, find where the hours go, and connect what you&apos;ve already got. No new platform. No lock-in.
+            We connect your business systems, build custom software and design websites. Your tools don&apos;t talk to each other, so your team fills the gap with spreadsheets, double entry and Friday-night catch-ups. We sit with them, find where the hours go, and connect what you&apos;ve already got. No new platform. No lock-in.
           </p>
+          <div className="flex flex-col gap-2">
+            <div className="font-mono text-xs uppercase tracking-[.08em] text-ink-2">
+              The free Hours Check shows you
+            </div>
+            <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[clamp(16px,1.3vw,18px)]">
+              {CHECK_GETS.map((item) => (
+                <li key={item} className="flex gap-2.5">
+                  <span aria-hidden="true" className="text-accent">→</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="flex flex-wrap items-center gap-5">
             <a
               href="#book"
               className="cta inline-flex items-center gap-3 rounded-[2px] bg-accent px-6 py-4 text-base font-semibold text-accent-ink"
             >
-              Book a free Hours Check <span aria-hidden="true">→</span>
+              Show me my lost hours, free <span aria-hidden="true">→</span>
             </a>
             <a
               href="#how"
@@ -115,6 +129,12 @@ export function Familiar() {
               </div>
             ))}
           </div>
+          <a
+            href="/signs"
+            className="mt-6 inline-block border-b border-line-strong pb-0.5 font-mono text-xs uppercase tracking-[.06em] text-ink-2 hover:text-ink"
+          >
+            Tick the signs that apply →
+          </a>
         </div>
         <FigureFrame
           name="riffle"
@@ -346,21 +366,21 @@ export function Who() {
             We started Stash Labs because we kept seeing the same thing. Business owners losing hours every week to admin that should run itself. Not because they&apos;re doing anything wrong, but because nobody ever sat down and connected what they already had.
           </p>
           <p className="m-0 max-w-[40ch] text-[clamp(17px,1.5vw,20px)] text-ink-2">
-            We&apos;re new, and we run Stash Labs alongside our day jobs. So we take on a few clients at a time, and each one gets us, not a junior.
+            We take on a few clients at a time, so each one gets us, not a junior.
           </p>
           <div className="flex flex-col border-b border-line font-mono text-[13px]">
-            {[
-              ['Business systems', '01'],
-              ['Web', '02'],
-              ['Hardware', '03'],
-            ].map(([label, num]) => (
-              <div
-                key={num}
-                className="flex justify-between gap-4 border-t border-line py-3"
+            {SERVICES.map((s, i) => (
+              <a
+                key={s.slug}
+                href={`/${s.slug}`}
+                className="flex justify-between gap-4 border-t border-line py-3 text-ink hover:text-accent"
               >
-                <span>{label}</span>
-                <span className="text-ink-3">{num}</span>
-              </div>
+                <span className="flex flex-col gap-1">
+                  <span>{s.name} →</span>
+                  <span className="font-sans text-[15px] text-ink-2">{s.description}</span>
+                </span>
+                <span className="text-ink-3">{String(i + 1).padStart(2, '0')}</span>
+              </a>
             ))}
           </div>
         </div>
@@ -403,7 +423,7 @@ export function HomeFaq() {
             <span>Questions</span>
           </div>
           <div className="flex flex-col border-b border-line">
-            {QUESTIONS.map(([q, a]) => (
+            {HOME_FAQ.map(([q, a]) => (
               <div key={q} className="border-t border-line py-[22px]">
                 <h3 className="m-0 mb-1.5 font-display text-[clamp(19px,1.8vw,23px)] font-medium leading-[1.25] tracking-[-.01em]">
                   {q}

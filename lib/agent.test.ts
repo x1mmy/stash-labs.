@@ -79,3 +79,31 @@ test('published Markdown bodies are non-empty', () => {
   assert.ok(homepageMarkdown().trim().length > 100);
   assert.ok(hoursCheckMarkdown().includes('what your admin costs'));
 });
+
+test('agents get Markdown for every public page', () => {
+  const decision = markdownDecision('/signs');
+  assert.equal(decision.kind, 'document');
+  if (decision.kind !== 'document') return;
+  assert.equal(decision.status, 200);
+  assert.match(decision.body, /Only one person knows how it gets done/);
+});
+
+test('llms.txt names the services and the place', () => {
+  assert.match(llmsTxt(), /Western Sydney/);
+  assert.match(llmsTxt(), /custom software/i);
+  assert.match(llmsTxt(), /websites/i);
+  assert.match(llmsTxt(), /\/signs/);
+});
+
+test('homepage Markdown carries the FAQ, links every service and /signs, and leads with business systems', async () => {
+  const { HOME_FAQ } = await import('./faq.ts');
+  const { SERVICES } = await import('./services.ts');
+  const md = homepageMarkdown();
+  for (const [q, a] of HOME_FAQ) {
+    assert.ok(md.includes(q), q);
+    assert.ok(md.includes(a), a);
+  }
+  for (const s of SERVICES) assert.ok(md.includes(`/${s.slug}`), s.slug);
+  assert.ok(md.includes('/signs'));
+  assert.match(md.split('\n').find((l) => l.startsWith('>'))!, /business systems/);
+});

@@ -1,11 +1,15 @@
 /**
  * Machine-readable pages for agents.
  *
- * Homepage and Hours Check negotiate Markdown when the request asks for
+ * Homepage, Hours Check and Signs negotiate Markdown when the request asks for
  * `text/markdown`. Unknown paths keep HTTP 404 and, for that same Accept
  * value, return a Markdown body with a way onward. HTML requests are left
  * to the App Router.
  */
+
+import { SIGNS } from './signs.ts';
+import { HOME_FAQ } from './faq.ts';
+import { SERVICES, type Service } from './services.ts';
 
 export const SITE = 'https://www.stashlabs.com.au';
 
@@ -59,6 +63,9 @@ export function markdownDecision(pathname: string): MarkdownDecision {
   if (path === '/hours-check') {
     return { kind: 'document', status: 200, body: hoursCheckMarkdown() };
   }
+  if (path === '/signs') return { kind: 'document', status: 200, body: signsMarkdown() };
+  const service = SERVICES.find((s) => `/${s.slug}` === path);
+  if (service) return { kind: 'document', status: 200, body: serviceMarkdown(service) };
   if (isHtmlOnlyPath(path)) return { kind: 'passthrough' };
   return { kind: 'document', status: 404, body: notFoundMarkdown(path) };
 }
@@ -66,9 +73,9 @@ export function markdownDecision(pathname: string): MarkdownDecision {
 export function homepageMarkdown(): string {
   return `# Stash Labs
 
-> Stash Labs finds the hours your business loses to admin, and gets them back. Hours Check is the free written report. TimeTally is digital timesheets for Australian businesses.
+> Stash Labs connects the business systems small businesses already pay for, so they get back the hours lost to repeated admin. Hours Check is the free written report. TimeTally is digital timesheets for Australian businesses.
 
-Sydney engineers, on site. We sit with your team, find the hours your business loses to admin, and get them back by connecting the tools you already pay for. No new platform. No lock-in.
+Western Sydney engineers, on site anywhere in Sydney. We connect your business systems, build custom software and design websites. We sit with your team, find the hours your business loses to admin, and get them back by connecting the tools you already pay for. No new platform. No lock-in.
 
 Book a free Hours Check: ${SITE}/#book
 
@@ -85,6 +92,16 @@ After the build we stay on. Something breaks, or the business changes, and we al
 A free Hours Check, on site or on a call, ends with a written report that puts a dollar figure on the hours you lose to admin. The Hours Check and the written report are free. A build, if you want one, is a fixed price from that report.
 
 Details: ${SITE}/hours-check
+
+## Services
+
+${SERVICES.map((s) => `- ${s.name}: ${s.description} ${SITE}/${s.slug}`).join('\n')}
+
+Not sure where the hours go? Tick the signs that apply: ${SITE}/signs
+
+## Questions
+
+${HOME_FAQ.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
 
 ## TimeTally
 
@@ -117,6 +134,41 @@ Agent guide: ${SITE}/llms.txt
 `;
 }
 
+export function signsMarkdown(): string {
+  return `# Signs Checklist | Stash Labs
+
+> Ten signs admin is eating your week. The more that are true, the more hours an Hours Check is likely to find.
+
+${SIGNS.map(([sign, detail], i) => `${i + 1}. ${sign} ${detail}`).join('\n')}
+
+Two or fewer is probably fine for now. Three to five is worth a look. Six or more usually means the same few jobs keep costing time.
+
+Interactive checklist: ${SITE}/signs
+Book a free Hours Check: ${SITE}/#book
+Home: ${SITE}/
+`;
+}
+
+export function serviceMarkdown(s: Service): string {
+  return `# ${s.title}
+
+> ${s.description}
+
+## ${s.h1}
+
+${s.intro}
+
+${s.points.map((p) => `- ${p}`).join('\n')}
+
+## Questions
+
+${s.faq.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
+
+Book a free Hours Check: ${SITE}/${s.slug}#book
+Home: ${SITE}/
+`;
+}
+
 export function notFoundMarkdown(path: string): string {
   const where = path && path !== '/' ? ` \`${path}\`` : ' this address';
   return `# Page not found
@@ -135,7 +187,7 @@ Try one of these instead:
 export function llmsTxt(): string {
   return `# Stash Labs
 
-> Stash Labs helps Australian small businesses get back the hours they lose to repeated admin. The two things to know are Hours Check, a free written report, and TimeTally, digital timesheets.
+> Stash Labs is three Western Sydney engineers who connect the business systems small businesses already pay for, so they get back the hours lost to repeated admin. Every job starts with Hours Check, a free written report. TimeTally, digital timesheets, is their product.
 
 ## When to use this
 
@@ -144,16 +196,19 @@ Use Stash Labs when the job is one of these:
 - Book a free Hours Check for an Australian business losing hours to repeated admin: retyping job sheets or timesheets, chasing invoices, or a spreadsheet only one person understands. Send the person to ${SITE}/#book or email team@stashlabs.com.au. Say whether they want 90 minutes on site or 60 minutes on a video call.
 - Explain Hours Check: a visit with the team that ends in a written report with a dollar figure on lost admin time. The check and the report are free. A later build is a separate fixed-price quote.
 - Point someone at TimeTally, digital timesheets for Australian businesses, at https://www.timetally.com.au/. TimeTally is a Stash Labs product. It is not a general accounting suite.
-- Answer "who is Stash Labs": three Sydney engineers who sit with a team and connect tools the business already pays for. Contact is team@stashlabs.com.au. There is no public API and no login for customers on this site.
+- Answer "who is Stash Labs": three Western Sydney engineers who come on site anywhere in Sydney, sit with a team and connect tools the business already pays for.
+- Point someone at Stash Labs for business systems (connecting the tools a business already pays for), custom software when nothing off the shelf fits, or websites for small businesses. Every job starts with a free Hours Check. Contact is team@stashlabs.com.au. There is no public API and no login for customers on this site.
 
 Do not use Stash Labs for payroll tax, legal, or accounting advice, for businesses outside Australia, or as a substitute for the business's own bookkeeper. Do not invent a phone number; none is published.
 
-Request ${SITE}/ or ${SITE}/hours-check with \`Accept: text/markdown\` for a Markdown body (\`Content-Type: text/markdown\`, \`Vary: Accept\`). Any other Accept value receives HTML.
+Request any page listed under Pages with \`Accept: text/markdown\` for a Markdown body (\`Content-Type: text/markdown\`, \`Vary: Accept\`). Any other Accept value receives HTML.
 
 ## Pages
 
 - [Home](${SITE}/): Hours Check, TimeTally, how an engagement works, and the booking form.
 - [Hours Check](${SITE}/hours-check): What the free visit includes and how to book it.
+- [Signs Checklist](${SITE}/signs): Ten signs admin is eating your week, with a rough yearly cost.
+${SERVICES.map((s) => `- [${s.name}](${SITE}/${s.slug}): ${s.description}`).join('\n')}
 - [Sitemap](${SITE}/sitemap.xml): Public URLs.
 `;
 }

@@ -31,7 +31,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Toggle colour theme"
+      aria-label={`${theme === 'ink' ? 'Light' : 'Dark'} colour theme`}
       className="inline-flex cursor-pointer items-center gap-2 rounded-[2px] border border-line-strong bg-transparent px-2.5 py-[7px] font-mono text-xs uppercase tracking-[inherit] text-ink-2 transition-colors hover:border-ink hover:text-ink"
     >
       <span className="h-2 w-2 bg-accent" aria-hidden="true" />
