@@ -373,9 +373,12 @@ export function Who() {
               <a
                 key={s.slug}
                 href={`/${s.slug}`}
-                className="flex justify-between gap-4 border-t border-line py-3 hover:text-accent"
+                className="flex justify-between gap-4 border-t border-line py-3 text-ink hover:text-accent"
               >
-                <span>{s.name} →</span>
+                <span className="flex flex-col gap-1">
+                  <span>{s.name} →</span>
+                  <span className="font-sans text-[15px] text-ink-2">{s.description}</span>
+                </span>
                 <span className="text-ink-3">{String(i + 1).padStart(2, '0')}</span>
               </a>
             ))}

@@ -176,7 +176,7 @@ Try one of these instead:
 export function llmsTxt(): string {
   return `# Stash Labs
 
-> Stash Labs helps Australian small businesses get back the hours they lose to repeated admin. The two things to know are Hours Check, a free written report, and TimeTally, digital timesheets.
+> Stash Labs is three Western Sydney engineers who connect the business systems small businesses already pay for, so they get back the hours lost to repeated admin. Every job starts with Hours Check, a free written report. TimeTally, digital timesheets, is their product.
 
 ## When to use this
 

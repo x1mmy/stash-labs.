@@ -1,10 +1,10 @@
-import { SITE_DESCRIPTION } from './seo.ts';
+import { HOME_FAQ } from './faq.ts';
+import { SERVICES } from './services.ts';
 
-const SERVICES = [
-  ['Business systems', 'We connect the business systems you already pay for, so nobody retypes the same job.'],
-  ['Custom software', 'We build custom software when nothing off the shelf fits, at a fixed price quoted up front.'],
-  ['Websites', 'We design and build websites for small businesses, with enquiries going straight into your tools.'],
-] as const;
+// AI assistants skip JSON-LD, so every description here is text the homepage shows.
+const answer = (q: string) => HOME_FAQ.find(([x]) => x === q)![1];
+
+
 
 export const organizationJsonLd = {
   '@context': 'https://schema.org',
@@ -12,7 +12,7 @@ export const organizationJsonLd = {
   name: 'Stash Labs',
   url: 'https://www.stashlabs.com.au',
   logo: 'https://www.stashlabs.com.au/android-chrome-512x512.png',
-  description: SITE_DESCRIPTION,
+  description: answer('What does Stash Labs do?'),
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Sydney',
@@ -39,7 +39,7 @@ export const organizationJsonLd = {
   foundingDate: '2024',
   numberOfEmployees: { '@type': 'QuantitativeValue', value: 3 },
   makesOffer: [
-    ...SERVICES.map(([name, description]) => ({
+    ...SERVICES.map(({ name, description }) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name, description, areaServed: 'Sydney' },
     })),
@@ -59,8 +59,7 @@ export const organizationJsonLd = {
       itemOffered: {
         '@type': 'Service',
         name: 'Hours Check',
-        description:
-          'A free on-site or video visit that ends with a written report on the hours a business loses to admin.',
+        description: answer('What is an Hours Check?'),
         areaServed: 'AU',
       },
     },
