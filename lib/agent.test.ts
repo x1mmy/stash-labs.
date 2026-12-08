@@ -79,3 +79,18 @@ test('published Markdown bodies are non-empty', () => {
   assert.ok(homepageMarkdown().trim().length > 100);
   assert.ok(hoursCheckMarkdown().includes('what your admin costs'));
 });
+
+test('agents get Markdown for every public page', () => {
+  const decision = markdownDecision('/signs');
+  assert.equal(decision.kind, 'document');
+  if (decision.kind !== 'document') return;
+  assert.equal(decision.status, 200);
+  assert.match(decision.body, /Only one person knows how it gets done/);
+});
+
+test('llms.txt names the services and the place', () => {
+  assert.match(llmsTxt(), /Western Sydney/);
+  assert.match(llmsTxt(), /custom software/i);
+  assert.match(llmsTxt(), /websites/i);
+  assert.match(llmsTxt(), /\/signs/);
+});
