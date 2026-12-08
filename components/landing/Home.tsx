@@ -1,6 +1,7 @@
 import { FigureFrame } from '@/components/HairlineFigure';
 import { HoursReport } from '@/components/HoursReport';
 import { Mark } from '@/components/Wordmark';
+import { HOME_FAQ } from '@/lib/faq';
 
 const kicker =
   'mb-5 flex gap-3 font-mono text-xs uppercase tracking-[.08em] text-ink-2';
@@ -41,13 +42,6 @@ const RULES = [
   'Your accounts stay yours. We work in logins you create and can switch off anytime.',
   'Fixed price, in writing, before we build anything.',
   "Everything documented and handed over, so you're never stuck with us.",
-];
-
-const QUESTIONS = [
-  ['Do we have to switch software?', "Almost never. We work with what you've got."],
-  ['What does it cost?', 'The Hours Check and the written report are free. If you want something built, we quote a fixed price from the report. Half is paid to start and half once it\'s running smoothly.'],
-  ['What if something breaks later?', 'Our monthly support plans cover it.'],
-  ['Who can see our data?', 'Everything runs in accounts you own. We never use personal logins.'],
 ];
 
 export function HomeHero() {
@@ -422,7 +416,7 @@ export function HomeFaq() {
             <span>Questions</span>
           </div>
           <div className="flex flex-col border-b border-line">
-            {QUESTIONS.map(([q, a]) => (
+            {HOME_FAQ.map(([q, a]) => (
               <div key={q} className="border-t border-line py-[22px]">
                 <h3 className="m-0 mb-1.5 font-display text-[clamp(19px,1.8vw,23px)] font-medium leading-[1.25] tracking-[-.01em]">
                   {q}

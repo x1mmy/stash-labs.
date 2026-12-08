@@ -11,6 +11,7 @@ import {
   StayOn,
   Who,
 } from '@/components/landing/Home';
+import { HOME_FAQ, faqJsonLd } from '@/lib/faq';
 
 const NAV = [
   { href: '#how', label: 'How we work' },
@@ -34,6 +35,10 @@ export default function Home() {
         <BookSection />
       </main>
       <SiteFooter />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(HOME_FAQ)) }}
+      />
     </>
   );
 }
