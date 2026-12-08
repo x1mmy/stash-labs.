@@ -128,6 +128,12 @@ export function Familiar() {
               </div>
             ))}
           </div>
+          <a
+            href="/signs"
+            className="mt-6 inline-block border-b border-line-strong pb-0.5 font-mono text-xs uppercase tracking-[.06em] text-ink-2 hover:text-ink"
+          >
+            Tick the signs that apply →
+          </a>
         </div>
         <FigureFrame
           name="riffle"

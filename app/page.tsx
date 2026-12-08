@@ -1,6 +1,7 @@
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { MobileBookBar } from '@/components/MobileBookBar';
+import { CostCalculator } from '@/components/landing/CostCalculator';
 import { BookSection } from '@/components/BookForm';
 import {
   Familiar,
@@ -26,6 +27,7 @@ export default function Home() {
       <SiteHeader logoHref="#top" links={NAV} />
       <main>
         <HomeHero />
+        <CostCalculator />
         <Familiar />
         <HowWeWork />
         <StayOn />
