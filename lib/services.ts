@@ -83,16 +83,16 @@ export const SERVICES: Service[] = [
       'Websites for small businesses that send enquiries straight into the tools you already use, so nothing gets retyped. Western Sydney engineers.',
     h1: 'A website that sends enquiries straight into your tools.',
     intro:
-      'A website should bring in work without adding admin. We design and build websites for small businesses and connect the enquiry form to the systems you already use, so new leads land where your team works.',
+      'A website should bring in work without adding admin. We design and build websites for small businesses and connect the enquiry form to the systems you already use, or build a simple system for it, so new leads land where your team works.',
     points: [
-      'Enquiries go straight into the tools you already use',
-      'Fast, easy to read on a phone, and easy to find on Google',
+      'Enquiries go straight into your tools, or a simple system we build for them',
+      'Fast, easy to read on a phone, and built so Google can read it properly',
       "Fixed price, documented and handed over so you're never stuck with us",
     ],
     faq: [
       [
         'Do you build websites?',
-        'Yes. We design and build websites for small businesses, and connect the enquiry form to the tools you already use so nothing gets retyped.',
+        "Yes. We design and build websites for small businesses, and connect the enquiry form to the tools you already use. If those tools can't take it, we build a simple system that can, so nothing gets retyped.",
       ],
       [
         'What does a website cost?',
@@ -100,7 +100,11 @@ export const SERVICES: Service[] = [
       ],
       [
         'Can you take over our existing website?',
-        'Often, yes. We look at it during the free Hours Check and tell you whether to keep it, fix it or replace it.',
+        "We'll look at what you have and help where we can, but we usually rebuild it. We don't look after WordPress or website-builder sites, so you end up with a site we built and can support.",
+      ],
+      [
+        'Do you do SEO?',
+        "Yes. Every site we build is set up so Google can read it properly, and we can help with SEO after launch. Nobody can promise a ranking, so we don't.",
       ],
       DATA_FAQ,
     ],

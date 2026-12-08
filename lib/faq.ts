@@ -24,7 +24,7 @@ export const HOME_FAQ: Faq[] = [
   ],
   [
     'Do you build websites?',
-    'Yes. We design and build websites for small businesses, and connect the enquiry form to the tools you already use so nothing gets retyped.',
+    "Yes. We design and build websites for small businesses, and connect the enquiry form to the tools you already use. If those tools can't take it, we build a simple system that can, so nothing gets retyped.",
   ],
   ['What if something breaks later?', 'Our monthly support plans cover it.'],
   ['Who can see our data?', 'Everything runs in accounts you own. We never use personal logins.'],
