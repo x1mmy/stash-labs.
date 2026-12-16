@@ -9,6 +9,15 @@ export type Service = {
   h1: string;
   intro: string;
   points: string[];
+  /** Hairline figure beside the hero. */
+  figure: 'branches' | 'loupe' | 'query';
+  /** One real job, as a diff: '-' steps the fix removes, '+' steps it adds. */
+  job: {
+    h2: string;
+    title: string;
+    caption: string;
+    steps: readonly (readonly [' ' | '-' | '+', string])[];
+  };
   faq: Faq[];
 };
 
@@ -32,6 +41,20 @@ export const SERVICES: Service[] = [
       'No new platform to learn, and no lock-in',
       'Fixed price, documented, and your team trained to use it',
     ],
+    figure: 'branches',
+    job: {
+      h2: 'Type it once.',
+      title: 'A booked job, start to invoice',
+      caption: 'A worked example, not a client.',
+      steps: [
+        [' ', 'Job booked in the calendar'],
+        ['-', 'Typed again into the job sheet'],
+        ['-', 'Typed again into Xero or MYOB to invoice'],
+        ['-', 'Someone checks the three match at month end'],
+        ['+', 'The job sheet and the invoice pick up the booking'],
+        [' ', 'Invoice goes out'],
+      ],
+    },
     faq: [
       [
         'What does business systems integration mean?',
@@ -59,6 +82,21 @@ export const SERVICES: Service[] = [
       'Connects to the tools you already run',
       "Fixed price before we start, documented and handed over so you're never stuck with us",
     ],
+    figure: 'loupe',
+    job: {
+      h2: 'Payroll, minus the maths.',
+      title: 'Friday payroll at Trims Fresh',
+      caption: 'From the Trims Fresh job.',
+      steps: [
+        [' ', 'Staff work their shifts'],
+        ['-', 'Hours added up by hand from each timesheet'],
+        ['-', 'Unpaid breaks worked out shift by shift'],
+        ['-', 'Saturday and Sunday rates applied by hand'],
+        ['+', 'Staff clock on and off with a 4-digit PIN'],
+        ['+', 'Hours, breaks and weekend rates worked out as each shift is saved'],
+        [' ', 'Totals go into payroll'],
+      ],
+    },
     faq: [
       [
         'How much does custom software cost for a small business?',
@@ -89,6 +127,23 @@ export const SERVICES: Service[] = [
       'Fast, easy to read on a phone, and built so Google can read it properly',
       "Fixed price, documented and handed over so you're never stuck with us",
     ],
+    figure: 'query',
+    job: {
+      h2: 'From a search to a quote.',
+      title: 'A new enquiry, start to quote',
+      caption: 'A worked example, not a client.',
+      steps: [
+        [' ', 'Someone hears about your business'],
+        ['-', 'Searches your name and finds only a social page'],
+        ['-', 'Messages to ask if you are free'],
+        ['-', 'Back and forth for the date, numbers and budget'],
+        ['-', 'Details copied into your notes or a spreadsheet'],
+        ['+', 'Finds your website and sees the work'],
+        ['+', 'Fills in one enquiry form with what you need to quote'],
+        ['+', 'The enquiry lands in the tools you already use'],
+        [' ', 'You send the quote'],
+      ],
+    },
     faq: [
       [
         'Do you build websites?',

@@ -170,7 +170,7 @@ ${t.facts.map(([k, v]) => `- ${k}: ${v}`).join('\n')}
 ## ${t.aboutLabel}
 
 ${t.about}
-
+${t.clientLinks ? `\n${t.clientLinks.map((l) => `- ${l.label}: ${l.href}`).join('\n')}\n` : ''}
 ## The problem
 
 ${t.problem}
