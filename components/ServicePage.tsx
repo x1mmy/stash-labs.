@@ -4,6 +4,7 @@ import { BookSection } from '@/components/BookForm';
 import { MobileBookBar } from '@/components/MobileBookBar';
 import { faqJsonLd } from '@/lib/faq';
 import { SERVICES, type Service } from '@/lib/services';
+import { caseStudyForService } from '@/lib/caseStudy';
 
 export { serviceMetadata } from '@/lib/services';
 
@@ -14,6 +15,7 @@ const NAV = [
 
 export function ServicePage({ slug }: { slug: string }) {
   const s: Service = SERVICES.find((x) => x.slug === slug)!;
+  const caseStudy = caseStudyForService(slug);
   return (
     <>
       <SiteHeader logoHref="/" links={NAV} />
@@ -38,6 +40,15 @@ export function ServicePage({ slug }: { slug: string }) {
                 </li>
               ))}
             </ul>
+            {caseStudy && (
+              <a
+                href={caseStudy.path}
+                className="flex w-fit flex-col gap-1 border-l-2 border-accent pl-4 text-ink hover:text-accent"
+              >
+                <span className="font-mono text-xs uppercase tracking-[.08em] text-ink-2">See it in action</span>
+                <span>{caseStudy.teaser} →</span>
+              </a>
+            )}
             <div className="flex flex-wrap items-center gap-5">
               <a
                 href="#book"

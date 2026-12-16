@@ -3,6 +3,9 @@ import { HoursReport } from '@/components/HoursReport';
 import { Mark } from '@/components/Wordmark';
 import { HOME_FAQ } from '@/lib/faq';
 import { SERVICES } from '@/lib/services';
+import { CASE_STUDIES, GOOGLE_REVIEWS, caseStudyBySlug, type CaseStudy } from '@/lib/caseStudy';
+
+const TRIMS = caseStudyBySlug('trims-fresh')!;
 
 const kicker =
   'mb-5 flex gap-3 font-mono text-xs uppercase tracking-[.08em] text-ink-2';
@@ -265,13 +268,143 @@ export function HoursTeaser() {
   );
 }
 
+export function Work() {
+  const featured = CASE_STUDIES.find((c) => c.review?.text);
+  return (
+    <section id="work" data-plate="surface" className="border-b border-line bg-surface">
+      <div className="shell py-[clamp(72px,9vw,128px)]">
+        <div className="mb-[clamp(32px,4vw,56px)]">
+          <div className={kicker}>
+            <span className="text-accent">05</span>
+            <span>Our work</span>
+          </div>
+          <h2 className={h2}>Built for Sydney businesses.</h2>
+          <p className={`${lede} mt-4`}>
+            What we built, what changed, and what the people using it said.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-4 max-[760px]:grid-cols-1">
+          {CASE_STUDIES.map((c, i) => (
+            <a
+              key={c.slug}
+              href={c.path}
+              className="flex flex-col justify-between gap-10 rounded-[2px] border border-line-strong bg-bg p-[clamp(24px,3.4vw,44px)] text-ink transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,.35)]"
+            >
+              <div className="flex justify-between gap-4 font-mono text-[11.5px] uppercase tracking-[.08em] text-ink-2">
+                <span>{c.kind}</span>
+                <span className="text-ink-3">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <div className="flex flex-col gap-3">
+                <span className="font-mono text-xs uppercase tracking-[.08em] text-ink-3">{c.client}</span>
+                <h3 className="m-0 text-balance font-display text-[clamp(24px,2.4vw,32px)] font-medium leading-[1.15] tracking-[-.02em]">
+                  {c.h1}
+                </h3>
+              </div>
+              <span className="w-fit border-b border-accent pb-[3px] font-mono text-[11.5px] uppercase tracking-[.08em]">
+                Read the case study →
+              </span>
+            </a>
+          ))}
+        </div>
+        {featured?.review && (
+          <div className="mt-[clamp(32px,4vw,56px)]">
+            <GoogleReview review={featured.review} />
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+const STARS = '★★★★★';
+
+/** A review as left on our Google Business Profile, quoted as written. */
+export function GoogleReview({ review }: { review: NonNullable<CaseStudy['review']> }) {
+  const link = (
+    <a
+      href={GOOGLE_REVIEWS}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="border-b border-line-strong pb-0.5 font-mono text-xs uppercase tracking-[.06em] text-ink-2 hover:text-ink"
+    >
+      See our reviews on Google ↗
+    </a>
+  );
+  if (!review.text) {
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-line py-4">
+        <span className="flex items-center gap-3">
+          <span aria-label={`${review.stars} out of 5 stars`} className="tracking-[.12em] text-accent">{STARS}</span>
+          <span className="text-ink-2">Google review from {review.by}</span>
+        </span>
+        {link}
+      </div>
+    );
+  }
+  return (
+    <figure className="m-0 flex flex-col gap-5 border border-line-strong bg-bg p-[clamp(24px,3.4vw,44px)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11.5px] uppercase tracking-[.08em] text-ink-2">
+        <span aria-label={`${review.stars} out of 5 stars`} className="text-base tracking-[.12em] text-accent">{STARS}</span>
+        <span>Google review</span>
+      </div>
+      <blockquote className="m-0 max-w-[68ch] text-pretty text-[clamp(17px,1.5vw,20px)] leading-[1.55] text-ink">
+        “{review.text}”
+      </blockquote>
+      <figcaption className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-4">
+        <span className="font-mono text-xs uppercase tracking-[.08em] text-ink-2">{review.by}</span>
+        {link}
+      </figcaption>
+    </figure>
+  );
+}
+
+const ENQUIRY = [
+  ['Type of event', 'Wedding'],
+  ['Event date', 'Sat 14 Mar'],
+  ['Guests', '150'],
+  ['Location', 'Western Sydney'],
+  ['Service', 'DJ + lighting'],
+];
+
+/** A website with its enquiry form. Illustration for the Prestige case study. */
+export function EnquiryMock() {
+  return (
+    <div className="w-full border border-line-strong bg-surface font-mono text-xs text-ink">
+      <div className="flex items-center gap-3 border-b border-line-strong px-4 py-3 text-[11px] text-ink-2">
+        <span className="flex gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-line-strong" />
+          <span className="h-2 w-2 rounded-full bg-line-strong" />
+          <span className="h-2 w-2 rounded-full bg-line-strong" />
+        </span>
+        <span className="truncate">prestigeeventcollective.com.au</span>
+      </div>
+      <div className="flex justify-between gap-3 border-b border-line px-4 py-3 text-[11px] uppercase tracking-[.06em] text-ink-2">
+        <span>New enquiry</span>
+        <span className="text-accent">● Received</span>
+      </div>
+      <div className="px-4 pt-1">
+        {ENQUIRY.map(([field, value]) => (
+          <div key={field} className="flex justify-between gap-3 border-t border-line py-[11px] first:border-t-0">
+            <span className="text-ink-3">{field}</span>
+            <span>{value}</span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-1 flex justify-between gap-3 border-t border-line-strong px-4 py-3">
+        <span className="text-ink-2">Ready to quote</span>
+        <span>→</span>
+      </div>
+    </div>
+  );
+}
+
 export function Products() {
   return (
     <section id="products" className="border-b border-line">
       <div className="shell py-[clamp(72px,9vw,128px)]">
         <div className="mb-[clamp(32px,4vw,56px)]">
           <div className={kicker}>
-            <span className="text-accent">05</span>
+            <span className="text-accent">06</span>
             <span>Products</span>
           </div>
           <h2 className={`${h2} max-w-[22ch]`}>Some fixes are worth building twice.</h2>
@@ -312,31 +445,15 @@ export function Products() {
               </span>
             </div>
             <div aria-hidden="true" className="flex items-center border-l border-line bg-bg p-[clamp(24px,3.4vw,44px)] max-[760px]:border-l-0 max-[760px]:border-t">
-              <div className="w-full border border-line-strong bg-surface font-mono text-xs text-ink">
-                <div className="flex justify-between gap-3 border-b border-line-strong px-4 py-3 text-[11px] uppercase tracking-[.06em] text-ink-2">
-                  <span>Timesheet · this week</span>
-                  <span className="text-accent">● Submitted</span>
-                </div>
-                <div className="px-4 pt-1">
-                  {DAYS.map(([day, width, hours]) => (
-                    <div
-                      key={day}
-                      className="grid grid-cols-[44px_minmax(0,1fr)_52px] items-center gap-3.5 border-t border-line py-[11px]"
-                    >
-                      <span className="text-ink-3">{day}</span>
-                      <div className="h-1.5 bg-line">
-                        <div className="h-full bg-ink" style={{ width }} />
-                      </div>
-                      <span className="text-right">{hours}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-1 flex justify-between gap-3 border-t border-line-strong px-4 py-3">
-                  <span className="text-ink-2">Week total</span>
-                  <span>35.0h</span>
-                </div>
-              </div>
+              <TimesheetMock />
             </div>
+          </a>
+          <a
+            href={TRIMS.path}
+            className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[2px] border border-line-strong bg-surface px-[clamp(24px,3.4vw,44px)] py-[18px] font-mono text-[11.5px] uppercase tracking-[.08em] text-ink-2 transition-colors hover:border-ink hover:text-ink"
+          >
+            <span>In use at Trims Fresh, Merrylands</span>
+            <span className="border-b border-accent pb-[3px] text-ink">Read the case study →</span>
           </a>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[2px] border border-dashed border-line-strong px-[clamp(24px,3.4vw,44px)] py-[18px] font-mono text-[11.5px] uppercase tracking-[.08em] text-ink-3">
             <span>02 · Next product</span>
@@ -348,13 +465,43 @@ export function Products() {
   );
 }
 
+/** The TimeTally timesheet card. Shared by the Products section and the Trims case study. */
+export function TimesheetMock() {
+  return (
+    <div className="w-full border border-line-strong bg-surface font-mono text-xs text-ink">
+      <div className="flex justify-between gap-3 border-b border-line-strong px-4 py-3 text-[11px] uppercase tracking-[.06em] text-ink-2">
+        <span>Timesheet · this week</span>
+        <span className="text-accent">● Submitted</span>
+      </div>
+      <div className="px-4 pt-1">
+        {DAYS.map(([day, width, hours]) => (
+          <div
+            key={day}
+            className="grid grid-cols-[44px_minmax(0,1fr)_52px] items-center gap-3.5 border-t border-line py-[11px]"
+          >
+            <span className="text-ink-3">{day}</span>
+            <div className="h-1.5 bg-line">
+              <div className="h-full bg-ink" style={{ width }} />
+            </div>
+            <span className="text-right">{hours}</span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-1 flex justify-between gap-3 border-t border-line-strong px-4 py-3">
+        <span className="text-ink-2">Week total</span>
+        <span>35.0h</span>
+      </div>
+    </div>
+  );
+}
+
 export function Who() {
   return (
     <section data-plate="surface" className="border-b border-line bg-surface">
       <div className="shell grid grid-cols-2 gap-[clamp(32px,5vw,80px)] py-[clamp(72px,9vw,128px)] max-[760px]:grid-cols-1">
         <div>
           <div className={kicker}>
-            <span className="text-accent">06</span>
+            <span className="text-accent">07</span>
             <span>Who we are</span>
           </div>
           <h2 className={h2}>
@@ -419,7 +566,7 @@ export function HomeFaq() {
       <div className="shell grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center gap-[clamp(32px,5vw,80px)] py-[clamp(72px,9vw,128px)] max-[760px]:grid-cols-1">
         <div>
           <div className={kicker}>
-            <span className="text-accent">07</span>
+            <span className="text-accent">08</span>
             <span>Questions</span>
           </div>
           <div className="flex flex-col border-b border-line">

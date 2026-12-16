@@ -107,3 +107,21 @@ test('homepage Markdown carries the FAQ, links every service and /signs, and lea
   assert.ok(md.includes('/signs'));
   assert.match(md.split('\n').find((l) => l.startsWith('>'))!, /business systems/);
 });
+
+test('every case study is served as Markdown, listed for agents and in the sitemap', async () => {
+  const { CASE_STUDIES } = await import('./caseStudy.ts');
+  const { default: sitemap } = await import('../app/sitemap.ts');
+  assert.ok(CASE_STUDIES.length >= 2);
+  for (const c of CASE_STUDIES) {
+    const decision = markdownDecision(`${c.path}/`);
+    assert.equal(decision.kind, 'document');
+    if (decision.kind !== 'document') continue;
+    assert.equal(decision.status, 200);
+    assert.ok(decision.body.includes(c.h1));
+    if (c.quote) assert.ok(decision.body.includes(c.quote.text));
+    if (c.review?.text) assert.ok(decision.body.includes(c.review.text));
+    assert.ok(llmsTxt().includes(c.path));
+    assert.ok(homepageMarkdown().includes(c.path));
+    assert.ok(sitemap().some((e) => e.url.endsWith(c.path)));
+  }
+});

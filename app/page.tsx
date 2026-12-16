@@ -12,11 +12,13 @@ import {
   Products,
   StayOn,
   Who,
+  Work,
 } from '@/components/landing/Home';
 import { HOME_FAQ, faqJsonLd } from '@/lib/faq';
 
 const NAV = [
   { href: '#how', label: 'How we work' },
+  { href: '#work', label: 'Our work' },
   { href: '#products', label: 'Products' },
   { href: '#faq', label: 'FAQ' },
 ];
@@ -32,6 +34,7 @@ export default function Home() {
         <HowWeWork />
         <StayOn />
         <HoursTeaser />
+        <Work />
         <Products />
         <Who />
         <HomeFaq />

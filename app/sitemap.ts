@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { SERVICES } from '../lib/services.ts';
+import { CASE_STUDIES } from '../lib/caseStudy.ts';
 
 const baseUrl = 'https://www.stashlabs.com.au';
 /** Bump when page content changes. A build-time date tells Google every page changed on every deploy. */
-const CONTENT_UPDATED = '2026-12-08';
+const CONTENT_UPDATED = '2026-12-16';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, priority: number) => ({
@@ -17,5 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/hours-check', 0.9),
     ...SERVICES.map((s) => page(`/${s.slug}`, 0.8)),
     page('/signs', 0.7),
+    ...CASE_STUDIES.map((c) => page(c.path, 0.7)),
   ];
 }
