@@ -27,6 +27,10 @@ export type CaseStudy = {
   built: readonly Pair[];
   builtOutro: string;
   link: { href: string; label: string };
+  /** Client mark in /public, drawn in ink via a CSS mask. Name alone when missing. */
+  mark?: string;
+  /** The client's own pages, shown under About. */
+  clientLinks?: readonly { href: string; label: string }[];
   results: readonly Pair[];
   quote?: { text: string; by: string };
   review?: { text?: string; by: string; stars: 5 };
@@ -68,6 +72,10 @@ const TRIMS: CaseStudy = {
   builtOutro:
     "TimeTally started as a custom build for Trims. It's now a product other businesses can sign up for too.",
   link: { href: 'https://www.timetally.com.au/', label: 'timetally.com.au' },
+  clientLinks: [
+    { href: 'https://www.instagram.com/trimsfreshmerrylands/', label: 'Instagram' },
+    { href: 'https://share.google/Pkb6q5fSy7e0f39Or', label: 'Google' },
+  ],
   results: [
     ['A couple of hours back every week', 'Payroll at the end of the week no longer starts with working out hours by hand.'],
     ['More accurate pay', "Hours and rates are calculated the same way every time, so there's less room for error."],
@@ -122,6 +130,7 @@ const PRESTIGE: CaseStudy = {
   ],
   builtOutro: 'The site is live now.',
   link: { href: 'https://www.prestigeeventcollective.com.au/', label: 'prestigeeventcollective.com.au' },
+  mark: '/clients/prestige-event-collective.png',
   results: [
     ['Somewhere to send people', 'Isaac has a link to share when he reaches out to new clients.'],
     ['Easier to find and check out', 'People who hear about Prestige can see the work and the services before they get in touch.'],

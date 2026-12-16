@@ -1,36 +1,16 @@
 import type { Metadata } from "next";
-import {
-  Epilogue,
-  IBM_Plex_Mono,
-  IBM_Plex_Sans,
-  Instrument_Serif,
-  JetBrains_Mono,
-  Space_Grotesk,
-} from "next/font/google";
+import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { StructuredData } from "@/components/StructuredData";
 import { Intro } from "@/components/Intro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 
-const epilogue = Epilogue({
-  subsets: ["latin"],
-  weight: ["400", "600", "800"],
-  variable: "--font-epilogue",
-  display: "swap",
-});
-
+/** The brand has two fonts: Space Grotesk for everything you read, IBM Plex Mono for labels and numbers. */
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-sans",
   display: "swap",
 });
 
@@ -38,21 +18,6 @@ const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-ibm-plex-mono",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -119,7 +84,7 @@ export default function RootLayout({
     <html
       lang="en-AU"
       data-theme="paper"
-      className={`${epilogue.variable} ${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
       <head>

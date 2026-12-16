@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { WORDMARK } from '@/components/wordmarkPath';
 
 export const alt = 'Stash Labs: business systems for Western Sydney businesses';
 export const size = { width: 1200, height: 630 };
@@ -23,7 +24,7 @@ async function googleFont(family: string, weight: number, text: string) {
     const url = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
     if (!url) return [];
     const data = await fetch(url).then((r) => r.arrayBuffer());
-    return [{ name: family.replace(/\+/g, ' '), data, weight: weight as 400 | 500 | 800, style: 'normal' as const }];
+    return [{ name: family.replace(/\+/g, ' '), data, weight: weight as 400 | 500, style: 'normal' as const }];
   } catch {
     return [];
   }
@@ -42,10 +43,8 @@ function Mark({ px }: { px: number }) {
 export default async function OpengraphImage() {
   const fonts = (
     await Promise.all([
-      googleFont('Epilogue', 800, 'stash'),
-      googleFont('Epilogue', 400, 'labs'),
       googleFont('Space+Grotesk', 500, LINES.join('') + '.'),
-      googleFont('JetBrains+Mono', 400, KICKER.toUpperCase() + FOOT),
+      googleFont('IBM+Plex+Mono', 400, KICKER.toUpperCase() + FOOT),
     ])
   ).flat();
 
@@ -66,9 +65,10 @@ export default async function OpengraphImage() {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
           <Mark px={64} />
-          <div style={{ display: 'flex', alignItems: 'flex-end', fontFamily: 'Epilogue', fontSize: 50, letterSpacing: -2, lineHeight: 1 }}>
-            <span style={{ fontWeight: 800 }}>stash</span>
-            <span style={{ fontWeight: 400, marginLeft: 12 }}>labs</span>
+          <div style={{ display: 'flex', alignItems: 'flex-end' }}>
+            <svg width={(WORDMARK.width / WORDMARK.upm) * 50} height={(WORDMARK.height / WORDMARK.upm) * 50} viewBox={`0 0 ${WORDMARK.width} ${WORDMARK.height}`}>
+              <path d={WORDMARK.d} fill={INK} />
+            </svg>
             <svg width={11} height={12} viewBox="0 0 13 14" style={{ marginLeft: 4, marginBottom: 4 }}>
               <polygon points="0,0 13,5 13,14 0,9" fill={ACCENT} />
             </svg>
@@ -76,7 +76,7 @@ export default async function OpengraphImage() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-          <div style={{ fontFamily: 'JetBrains Mono', fontSize: 24, letterSpacing: 2, color: INK_2, textTransform: 'uppercase' }}>
+          <div style={{ fontFamily: 'IBM Plex Mono', fontSize: 24, letterSpacing: 2, color: INK_2, textTransform: 'uppercase' }}>
             {KICKER}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', fontSize: 78, fontWeight: 500, lineHeight: 1.04, letterSpacing: -3 }}>
@@ -89,7 +89,7 @@ export default async function OpengraphImage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: `2px solid rgba(22,19,15,0.14)`, paddingTop: 22, fontFamily: 'JetBrains Mono', fontSize: 24, color: INK_2 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: `2px solid rgba(22,19,15,0.14)`, paddingTop: 22, fontFamily: 'IBM Plex Mono', fontSize: 24, color: INK_2 }}>
           <span>{FOOT}</span>
           <span style={{ width: 14, height: 14, background: ACCENT }} />
         </div>

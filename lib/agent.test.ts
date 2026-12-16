@@ -125,3 +125,19 @@ test('every case study is served as Markdown, listed for agents and in the sitem
     assert.ok(sitemap().some((e) => e.url.endsWith(c.path)));
   }
 });
+
+test('every question page is served as Markdown, listed for agents and in the sitemap', async () => {
+  const { QUESTIONS } = await import('./questions.ts');
+  const { default: sitemap } = await import('../app/sitemap.ts');
+  assert.ok(markdownDecision('/questions').kind === 'document');
+  for (const x of QUESTIONS) {
+    const decision = markdownDecision(`${x.path}/`);
+    assert.equal(decision.kind, 'document');
+    if (decision.kind !== 'document') continue;
+    assert.equal(decision.status, 200);
+    assert.ok(decision.body.includes(x.answer));
+    assert.ok(llmsTxt().includes(x.path));
+    assert.ok(sitemap().some((e) => e.url.endsWith(x.path)));
+    assert.doesNotMatch(JSON.stringify(x), /[\u2013\u2014]/, `${x.slug} has a dash`);
+  }
+});

@@ -2,10 +2,9 @@ import { FigureFrame } from '@/components/HairlineFigure';
 import { HoursReport } from '@/components/HoursReport';
 import { Mark } from '@/components/Wordmark';
 import { HOME_FAQ } from '@/lib/faq';
+import { questionFor } from '@/lib/questions';
 import { SERVICES } from '@/lib/services';
-import { CASE_STUDIES, GOOGLE_REVIEWS, caseStudyBySlug, type CaseStudy } from '@/lib/caseStudy';
-
-const TRIMS = caseStudyBySlug('trims-fresh')!;
+import { CASE_STUDIES, GOOGLE_REVIEWS, type CaseStudy } from '@/lib/caseStudy';
 
 const kicker =
   'mb-5 flex gap-3 font-mono text-xs uppercase tracking-[.08em] text-ink-2';
@@ -97,6 +96,35 @@ export function HomeHero() {
           label="A commit graph: the history under the pointer rises"
           caption="fig. 01 — The tools you already pay for, patched together."
         />
+      </div>
+    </section>
+  );
+}
+
+/** Who we've built for, straight under the hero. Each name opens its case study. */
+export function Clients() {
+  return (
+    <section aria-label="Businesses we've built for" data-plate="bg" className="border-b border-line">
+      <div className="shell flex flex-wrap items-center gap-x-[clamp(32px,5vw,72px)] gap-y-5 py-7">
+        <span className="text-[15px] text-ink-2">Businesses we&apos;ve built for</span>
+        {CASE_STUDIES.map((c) => (
+          <a
+            key={c.slug}
+            href={c.path}
+            className="flex items-center gap-3 text-ink opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+          >
+            {c.mark && (
+              <span
+                aria-hidden="true"
+                className="h-7 w-7 bg-current"
+                style={{ mask: `url(${c.mark}) center / contain no-repeat`, WebkitMask: `url(${c.mark}) center / contain no-repeat` }}
+              />
+            )}
+            <span translate="no" className="font-display text-[clamp(18px,1.6vw,22px)] font-semibold uppercase leading-none tracking-[.04em]">
+              {c.client.split(',')[0]}
+            </span>
+          </a>
+        ))}
       </div>
     </section>
   );
@@ -425,13 +453,13 @@ export function Products() {
                 <span>01 · Live</span>
               </div>
               <div className="flex flex-col gap-3.5">
-                <h3 className="m-0 font-wordmark text-[clamp(44px,5.4vw,76px)] font-extrabold leading-[.95] tracking-[-.04em]">
+                <h3 className="m-0 font-display text-[clamp(44px,5.4vw,76px)] font-bold leading-[.95] tracking-[-.04em]">
                   TimeTally
                 </h3>
                 <span className="inline-flex items-center gap-[7px] text-sm text-ink-2">
                   by
                   <Mark className="h-3.5 w-3.5" />
-                  <span className="font-wordmark font-extrabold tracking-[-.03em] text-ink">
+                  <span className="font-display font-bold tracking-[-.03em] text-ink">
                     stash
                     <span className="ml-[.24em] font-normal">labs</span>
                   </span>
@@ -447,13 +475,6 @@ export function Products() {
             <div aria-hidden="true" className="flex items-center border-l border-line bg-bg p-[clamp(24px,3.4vw,44px)] max-[760px]:border-l-0 max-[760px]:border-t">
               <TimesheetMock />
             </div>
-          </a>
-          <a
-            href={TRIMS.path}
-            className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[2px] border border-line-strong bg-surface px-[clamp(24px,3.4vw,44px)] py-[18px] font-mono text-[11.5px] uppercase tracking-[.08em] text-ink-2 transition-colors hover:border-ink hover:text-ink"
-          >
-            <span>In use at Trims Fresh, Merrylands</span>
-            <span className="border-b border-accent pb-[3px] text-ink">Read the case study →</span>
           </a>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[2px] border border-dashed border-line-strong px-[clamp(24px,3.4vw,44px)] py-[18px] font-mono text-[11.5px] uppercase tracking-[.08em] text-ink-3">
             <span>02 · Next product</span>
@@ -576,6 +597,11 @@ export function HomeFaq() {
                   {q}
                 </h3>
                 <p className="m-0 text-ink-2">{a}</p>
+                {questionFor(q) && (
+                  <a href={questionFor(q)!.path} className="mt-2 inline-block font-mono text-xs uppercase tracking-[.06em] text-ink hover:text-accent">
+                    The full answer →
+                  </a>
+                )}
               </div>
             ))}
           </div>

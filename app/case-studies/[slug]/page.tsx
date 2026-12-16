@@ -104,6 +104,21 @@ export default function Page({ params }: Props) {
               <div>
                 <div className={label}>{c.aboutLabel}</div>
                 <p className={body}>{c.about}</p>
+                {c.clientLinks && (
+                  <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs uppercase tracking-[.06em]">
+                    {c.clientLinks.map((l) => (
+                      <a
+                        key={l.href}
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="border-b border-line-strong pb-0.5 text-ink-2 hover:text-ink"
+                      >
+                        {c.client.split(',')[0]} on {l.label} ↗
+                      </a>
+                    ))}
+                  </p>
+                )}
               </div>
               <div>
                 <div className={label}>The problem</div>

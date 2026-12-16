@@ -1,3 +1,21 @@
+import { WORDMARK } from './wordmarkPath';
+
+/** "stash labs" drawn as a shape, so the logo needs no font. Sized in em by the parent's font-size; its bottom is the baseline. */
+export function WordmarkText({ className = '' }: { className?: string }) {
+  const { width, height, upm, d } = WORDMARK;
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      style={{ width: `${width / upm}em`, height: `${height / upm}em` }}
+      className={`overflow-visible ${className}`}
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d={d} />
+    </svg>
+  );
+}
+
 /** The folded mark. Hover flips the middle slab and kicks the full stop. */
 export function Mark({ className = 'h-7 w-7' }: { className?: string }) {
   return (
@@ -28,9 +46,8 @@ export function Wordmark({
       className="flex items-center gap-2.5 text-ink"
     >
       <Mark />
-      <span className="inline-flex items-baseline font-wordmark text-[21px] font-extrabold leading-none tracking-[-.04em]">
-        stash
-        <span className="ml-[.24em] font-normal tracking-[-.02em]">labs</span>
+      <span className="inline-flex items-baseline text-[21px] leading-none">
+        <WordmarkText />
         <svg
           width="5"
           height="6"

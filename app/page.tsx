@@ -4,6 +4,7 @@ import { MobileBookBar } from '@/components/MobileBookBar';
 import { CostCalculator } from '@/components/landing/CostCalculator';
 import { BookSection } from '@/components/BookForm';
 import {
+  Clients,
   Familiar,
   HomeFaq,
   HomeHero,
@@ -29,6 +30,7 @@ export default function Home() {
       <SiteHeader logoHref="#top" links={NAV} />
       <main>
         <HomeHero />
+        <Clients />
         <CostCalculator />
         <Familiar />
         <HowWeWork />

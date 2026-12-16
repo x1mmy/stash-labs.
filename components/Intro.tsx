@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { WordmarkText } from '@/components/Wordmark';
 
 /** Wordmark entry. Unmounts when the hold-then-fade ends. Hidden if motion is reduced. */
 export function Intro() {
@@ -24,10 +25,9 @@ export function Intro() {
           <polygon data-ld="2" points="24,32 76,52 76,70 24,50" style={{ fill: 'var(--accent)' }} />
           <polygon data-ld="3" points="76,52 12,76 12,94 76,70" fill="currentColor" />
         </svg>
-        <span className="inline-flex items-baseline font-wordmark text-[clamp(40px,4.6vw,64px)] font-extrabold leading-none tracking-[-.04em]">
+        <span className="inline-flex items-baseline text-[clamp(40px,4.6vw,64px)] leading-none">
           <span data-ld="4" className="inline-flex items-baseline">
-            stash
-            <span className="ml-[.24em] font-normal tracking-[-.02em]">labs</span>
+            <WordmarkText />
           </span>
           <svg
             data-ld="5"
