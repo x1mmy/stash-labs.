@@ -21,6 +21,9 @@ export function SiteFooter() {
           <a href="/hours-check" className="text-ink-3 hover:text-ink">
             Hours Check
           </a>
+          <a href="/questions" className="text-ink-3 hover:text-ink">
+            Questions
+          </a>
           <a
             href="https://www.timetally.com.au/"
             target="_blank"

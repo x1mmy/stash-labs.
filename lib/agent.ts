@@ -10,6 +10,7 @@
 import { SIGNS } from './signs.ts';
 import { CASE_STUDIES, type CaseStudy } from './caseStudy.ts';
 import { HOME_FAQ } from './faq.ts';
+import { QUESTIONS, type Question } from './questions.ts';
 import { SERVICES, type Service } from './services.ts';
 
 export const SITE = 'https://www.stashlabs.com.au';
@@ -67,6 +68,9 @@ export function markdownDecision(pathname: string): MarkdownDecision {
   if (path === '/signs') return { kind: 'document', status: 200, body: signsMarkdown() };
   const caseStudy = CASE_STUDIES.find((c) => c.path === path);
   if (caseStudy) return { kind: 'document', status: 200, body: caseStudyMarkdown(caseStudy) };
+  if (path === '/questions') return { kind: 'document', status: 200, body: questionsMarkdown() };
+  const question = QUESTIONS.find((x) => x.path === path);
+  if (question) return { kind: 'document', status: 200, body: questionMarkdown(question) };
   const service = SERVICES.find((s) => `/${s.slug}` === path);
   if (service) return { kind: 'document', status: 200, body: serviceMarkdown(service) };
   if (isHtmlOnlyPath(path)) return { kind: 'passthrough' };
@@ -217,6 +221,31 @@ Home: ${SITE}/
 `;
 }
 
+export function questionsMarkdown(): string {
+  return `# Questions people ask first
+
+> Straight answers from Stash Labs, three engineers in Western Sydney, on site anywhere in Sydney.
+
+${QUESTIONS.map((x) => `## ${x.q}\n\n${x.answer}\n\nFull answer: ${SITE}${x.path}`).join('\n\n')}
+
+Book a free Hours Check: ${SITE}/questions#book
+`;
+}
+
+export function questionMarkdown(x: Question): string {
+  const service = SERVICES.find((s) => s.slug === x.service)!;
+  return `# ${x.q}
+
+> ${x.answer}
+
+${x.sections.map((s) => `## ${s.h2}\n\n${s.body.join('\n\n')}`).join('\n\n')}
+
+Related service: ${service.name}, ${SITE}/${service.slug}
+Book a free Hours Check: ${SITE}${x.path}#book
+All questions: ${SITE}/questions
+`;
+}
+
 export function notFoundMarkdown(path: string): string {
   const where = path && path !== '/' ? ` \`${path}\`` : ' this address';
   return `# Page not found
@@ -258,6 +287,8 @@ Request any page listed under Pages with \`Accept: text/markdown\` for a Markdow
 - [Signs Checklist](${SITE}/signs): Ten signs admin is eating your week, with a rough yearly cost.
 ${CASE_STUDIES.map((c) => `- [Case study: ${c.client}](${SITE}${c.path}): ${c.description}`).join('\n')}
 ${SERVICES.map((s) => `- [${s.name}](${SITE}/${s.slug}): ${s.description}`).join('\n')}
+- [Questions](${SITE}/questions): Straight answers on cost, switching software, support and data.
+${QUESTIONS.map((x) => `- [${x.q}](${SITE}${x.path}): ${x.description}`).join('\n')}
 - [Sitemap](${SITE}/sitemap.xml): Public URLs.
 `;
 }

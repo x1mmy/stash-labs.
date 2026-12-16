@@ -2,6 +2,7 @@ import { FigureFrame } from '@/components/HairlineFigure';
 import { HoursReport } from '@/components/HoursReport';
 import { Mark } from '@/components/Wordmark';
 import { HOME_FAQ } from '@/lib/faq';
+import { questionFor } from '@/lib/questions';
 import { SERVICES } from '@/lib/services';
 import { CASE_STUDIES, GOOGLE_REVIEWS, type CaseStudy } from '@/lib/caseStudy';
 
@@ -596,6 +597,11 @@ export function HomeFaq() {
                   {q}
                 </h3>
                 <p className="m-0 text-ink-2">{a}</p>
+                {questionFor(q) && (
+                  <a href={questionFor(q)!.path} className="mt-2 inline-block font-mono text-xs uppercase tracking-[.06em] text-ink hover:text-accent">
+                    The full answer →
+                  </a>
+                )}
               </div>
             ))}
           </div>

@@ -6,6 +6,7 @@ import { FigureFrame } from '@/components/HairlineFigure';
 import { faqJsonLd } from '@/lib/faq';
 import { SERVICES, type Service } from '@/lib/services';
 import { caseStudyForService } from '@/lib/caseStudy';
+import { questionFor } from '@/lib/questions';
 
 export { serviceMetadata } from '@/lib/services';
 
@@ -152,6 +153,11 @@ export function ServicePage({ slug }: { slug: string }) {
                       {q}
                     </h3>
                     <p className="m-0 text-ink-2">{a}</p>
+                    {questionFor(q) && (
+                  <a href={questionFor(q)!.path} className="mt-2 inline-block font-mono text-xs uppercase tracking-[.06em] text-ink hover:text-accent">
+                    The full answer →
+                  </a>
+                )}
                   </div>
                 ))}
               </div>

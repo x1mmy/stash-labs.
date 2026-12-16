@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SERVICES } from '../lib/services.ts';
 import { CASE_STUDIES } from '../lib/caseStudy.ts';
+import { QUESTIONS } from '../lib/questions.ts';
 
 const baseUrl = 'https://www.stashlabs.com.au';
 /** Bump when page content changes. A build-time date tells Google every page changed on every deploy. */
@@ -19,5 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SERVICES.map((s) => page(`/${s.slug}`, 0.8)),
     page('/signs', 0.7),
     ...CASE_STUDIES.map((c) => page(c.path, 0.7)),
+    page('/questions', 0.7),
+    ...QUESTIONS.map((x) => page(x.path, 0.6)),
   ];
 }
