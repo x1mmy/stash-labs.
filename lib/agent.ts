@@ -8,6 +8,7 @@
  */
 
 import { SIGNS } from './signs.ts';
+import { CASE_STUDIES, type CaseStudy } from './caseStudy.ts';
 import { HOME_FAQ } from './faq.ts';
 import { SERVICES, type Service } from './services.ts';
 
@@ -64,6 +65,8 @@ export function markdownDecision(pathname: string): MarkdownDecision {
     return { kind: 'document', status: 200, body: hoursCheckMarkdown() };
   }
   if (path === '/signs') return { kind: 'document', status: 200, body: signsMarkdown() };
+  const caseStudy = CASE_STUDIES.find((c) => c.path === path);
+  if (caseStudy) return { kind: 'document', status: 200, body: caseStudyMarkdown(caseStudy) };
   const service = SERVICES.find((s) => `/${s.slug}` === path);
   if (service) return { kind: 'document', status: 200, body: serviceMarkdown(service) };
   if (isHtmlOnlyPath(path)) return { kind: 'passthrough' };
@@ -107,6 +110,10 @@ ${HOME_FAQ.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
 
 TimeTally is digital timesheets for Australian businesses, built by Stash Labs: https://www.timetally.com.au/
 
+Case studies:
+
+${CASE_STUDIES.map((c) => `- ${c.client}: ${SITE}${c.path}`).join('\n')}
+
 ## Contact
 
 Email team@stashlabs.com.au. There is no public API. Agents book a human conversation through ${SITE}/#book or that email address.
@@ -145,6 +152,47 @@ Two or fewer is probably fine for now. Three to five is worth a look. Six or mor
 
 Interactive checklist: ${SITE}/signs
 Book a free Hours Check: ${SITE}/#book
+Home: ${SITE}/
+`;
+}
+
+export function caseStudyMarkdown(t: CaseStudy): string {
+  return `# ${t.title}
+
+> ${t.description}
+
+## ${t.h1}
+
+${t.summary}
+
+${t.facts.map(([k, v]) => `- ${k}: ${v}`).join('\n')}
+
+## ${t.aboutLabel}
+
+${t.about}
+
+## The problem
+
+${t.problem}
+
+## What we built
+
+${t.builtIntro}
+
+${t.built.map(([k, v]) => `- ${k}. ${v}`).join('\n')}
+
+${t.builtOutro} ${t.link.href}
+
+## The results
+
+${t.results.map(([k, v]) => `- ${k}. ${v}`).join('\n')}
+
+${t.quote ? `> "${t.quote.text}"\n>\n> ${t.quote.by}\n` : ''}${t.review ? `${t.quote ? '\n' : ''}${t.review.stars}-star Google review from ${t.review.by}${t.review.text ? `:\n\n> "${t.review.text}"` : '.'}\n` : ''}
+## ${t.cta.h2}
+
+${t.cta.body}
+
+Book: ${SITE}${t.path}#book
 Home: ${SITE}/
 `;
 }
@@ -208,6 +256,7 @@ Request any page listed under Pages with \`Accept: text/markdown\` for a Markdow
 - [Home](${SITE}/): Hours Check, TimeTally, how an engagement works, and the booking form.
 - [Hours Check](${SITE}/hours-check): What the free visit includes and how to book it.
 - [Signs Checklist](${SITE}/signs): Ten signs admin is eating your week, with a rough yearly cost.
+${CASE_STUDIES.map((c) => `- [Case study: ${c.client}](${SITE}${c.path}): ${c.description}`).join('\n')}
 ${SERVICES.map((s) => `- [${s.name}](${SITE}/${s.slug}): ${s.description}`).join('\n')}
 - [Sitemap](${SITE}/sitemap.xml): Public URLs.
 `;

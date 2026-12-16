@@ -21,6 +21,8 @@ Request any page listed under Pages with `Accept: text/markdown` for a Markdown 
 - [Home](https://www.stashlabs.com.au/): Hours Check, TimeTally, how an engagement works, and the booking form.
 - [Hours Check](https://www.stashlabs.com.au/hours-check): What the free visit includes and how to book it.
 - [Signs Checklist](https://www.stashlabs.com.au/signs): Ten signs admin is eating your week, with a rough yearly cost.
+- [Case study: Trims Fresh, Merrylands](https://www.stashlabs.com.au/case-studies/trims-fresh): Stash Labs built TimeTally, a custom timesheet and payroll app, for Trims Fresh in Merrylands. A couple of hours back on payroll every week, with more accurate pay.
+- [Case study: Prestige Event Collective, Sydney](https://www.stashlabs.com.au/case-studies/prestige-event-collective): Stash Labs designed and built the first website for Prestige Event Collective, a Sydney event and DJ business. Somewhere to send people, show the work and take enquiries.
 - [Business systems](https://www.stashlabs.com.au/business-systems): We connect the business systems you already pay for, so jobs, invoices and timesheets stop getting retyped. Western Sydney engineers, on site.
 - [Custom software](https://www.stashlabs.com.au/custom-software): When nothing off the shelf fits, we build software around how your team already works. Fixed price and documented. Start with a free Hours Check.
 - [Websites](https://www.stashlabs.com.au/websites): Websites for small businesses that send enquiries straight into the tools you already use, so nothing gets retyped. Western Sydney engineers.
