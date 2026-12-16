@@ -11,7 +11,7 @@ This landing page showcases Stash Labs—a studio of three students building pra
 - **Counter animations** for impact metrics
 - **Modal contact form** with Airtable integration
 - **Fully responsive** design optimized for all devices
-- **Clean, modern aesthetic** with the Satoshi font
+- **Two brand fonts**: Space Grotesk and IBM Plex Mono
 
 ## Tech Stack
 
@@ -20,7 +20,7 @@ This landing page showcases Stash Labs—a studio of three students building pra
 - **Styling**: Tailwind CSS
 - **Animations**: Framer Motion
 - **Package Manager**: pnpm
-- **Font**: Satoshi (via Fontshare)
+- **Fonts**: Space Grotesk and IBM Plex Mono via `next/font` (the wordmark is a drawn SVG, not a font)
 
 ## Getting Started
 
@@ -178,7 +178,7 @@ All sections are fully responsive with mobile-first breakpoints using Tailwind's
 
 - **Lazy loading**: Sections below the fold render efficiently
 - **GPU-accelerated animations**: Uses `transform` and `opacity` for smooth 60fps animations
-- **Optimized fonts**: Satoshi loaded via CDN with `display=swap`
+- **Optimized fonts**: two families self-hosted by `next/font` with `display: swap`
 - **Minimal JavaScript**: Only interactive components use client-side JavaScript
 
 ## Browser Support

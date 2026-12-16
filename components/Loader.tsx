@@ -1,4 +1,4 @@
-import { Mark } from '@/components/Wordmark';
+import { Mark, WordmarkText } from '@/components/Wordmark';
 
 /** In-page hold for route transitions. The full-screen entry lives in Intro. */
 export function Loader({ label = 'Loading' }: { label?: string }) {
@@ -11,9 +11,8 @@ export function Loader({ label = 'Loading' }: { label?: string }) {
     >
       <span className="inline-flex items-center gap-3">
         <Mark className="h-10 w-10" />
-        <span className="font-wordmark text-[28px] font-extrabold tracking-[-.04em]">
-          stash
-          <span className="ml-[.24em] font-normal tracking-[-.02em]">labs</span>
+        <span className="inline-flex text-[28px] leading-none">
+          <WordmarkText />
         </span>
       </span>
     </div>

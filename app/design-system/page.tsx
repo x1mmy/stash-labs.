@@ -28,13 +28,13 @@ const TOKEN_NOTES: Record<string, string> = {
 };
 
 const TYPE_SCALE = [
-  { role: 'Display', spec: 'clamp(40px, 7.4vw, 104px) · 600 · -.035em · 0.95', use: 'One per page. The hero and page H1.' },
-  { role: 'Section head', spec: 'clamp(28px, 4vw, 56px) · 600 · -.03em', use: 'Opens a section. Sentence case.' },
-  { role: 'Sub head', spec: 'clamp(19px, 2.1vw, 26px) · 600 · -.02em', use: 'Row and card titles.' },
-  { role: 'Pull quote', spec: 'clamp(22px, 2.6vw, 34px) · serif italic · -.01em', use: 'A single held thought. Never a paragraph.' },
-  { role: 'Lead', spec: 'clamp(17px, 1.6vw, 21px) · 400 · 1.55', use: 'The paragraph under a display line.' },
-  { role: 'Body', spec: '15-16px · 400 · 1.6', use: 'Everything else.' },
-  { role: 'Label', spec: '11-11.5px · mono · uppercase · .09-.1em', use: 'Section numbers, meta, eyebrow rows.' },
+  { role: 'Display', spec: 'Space Grotesk · clamp(36px, 4.8vw, 62px) · 500 · -.035em · 1.04', use: 'One per page. The hero and page H1, closed with an orange full stop.' },
+  { role: 'Section head', spec: 'Space Grotesk · clamp(28px, 3.4vw, 44px) · 500 · -.025em', use: 'Opens a section. Sentence case.' },
+  { role: 'Sub head', spec: 'Space Grotesk · clamp(19px, 1.8vw, 23px) · 500 · -.01em', use: 'Row and card titles.' },
+  { role: 'Pull quote', spec: 'Space Grotesk · clamp(24px, 2.8vw, 38px) · 500 · -.02em', use: 'A client\'s words, in curly quotes. Never a paragraph.' },
+  { role: 'Lead', spec: 'Space Grotesk · clamp(17px, 1.5vw, 20px) · 400', use: 'The paragraph under a display line.' },
+  { role: 'Body', spec: 'Space Grotesk · 17px · 400 · 1.6', use: 'Everything else.' },
+  { role: 'Label', spec: 'IBM Plex Mono · 11-12px · uppercase · .06-.08em', use: 'Kickers, nav, meta, numbers.' },
 ];
 
 const MOTION = [
@@ -166,7 +166,7 @@ export default function DesignSystem() {
 
           <h1 className="m-0 mb-[clamp(20px,3vw,36px)] max-w-[20ch] text-balance text-[clamp(40px,7.4vw,104px)] font-semibold leading-[.95] tracking-[-.035em]">
             How Stash Labs is{' '}
-            <span className="font-serif font-normal italic">meant to look</span>
+            meant to look
             <span className="text-accent">.</span>
           </h1>
 
@@ -240,12 +240,12 @@ export default function DesignSystem() {
         <Section
           num="03"
           label="Type"
-          title="Three faces, strict jobs"
-          lede="Epilogue carries everything. Instrument Serif is a guest. JetBrains Mono is machinery."
+          title="Two fonts, strict jobs"
+          lede="Space Grotesk is everything you read. IBM Plex Mono is labels and numbers. Never a third."
         >
           <div className="border-t border-line py-[clamp(20px,2.6vw,30px)]">
             <div className="font-mono text-[11px] uppercase tracking-[.1em] text-ink-3">
-              Epilogue · 300-700 · headlines and body
+              Space Grotesk · 400-700 · headlines and body
             </div>
             <p className="m-0 mt-3 text-[clamp(26px,4vw,44px)] font-semibold leading-[1.05] tracking-[-.03em]">
               Software for the businesses that keep the lights on
@@ -253,15 +253,7 @@ export default function DesignSystem() {
           </div>
           <div className="border-t border-line py-[clamp(20px,2.6vw,30px)]">
             <div className="font-mono text-[11px] uppercase tracking-[.1em] text-ink-3">
-              Instrument Serif · 400 italic · one phrase at a time
-            </div>
-            <p className="m-0 mt-3 font-serif text-[clamp(26px,4vw,44px)] italic leading-[1.2]">
-              all three of us
-            </p>
-          </div>
-          <div className="border-t border-line py-[clamp(20px,2.6vw,30px)]">
-            <div className="font-mono text-[11px] uppercase tracking-[.1em] text-ink-3">
-              JetBrains Mono · 400-500 · labels, numbers, meta
+              IBM Plex Mono · 400-500 · labels, numbers, meta
             </div>
             <p className="m-0 mt-3 font-mono text-[13px] uppercase tracking-[.1em] text-ink-2">
               01 / Sydney, AU / 00:41:12
@@ -476,7 +468,7 @@ export default function DesignSystem() {
         </Section>
 
         <div className="border-t border-line-strong pt-[clamp(28px,4vw,48px)]">
-          <p className="m-0 mb-[clamp(24px,3.5vw,40px)] max-w-[30ch] font-serif text-[clamp(22px,2.6vw,34px)] leading-[1.25] tracking-[-.01em]">
+          <p className="m-0 mb-[clamp(24px,3.5vw,40px)] max-w-[30ch] text-[clamp(22px,2.6vw,34px)] font-medium leading-[1.25] tracking-[-.01em]">
             Anything not covered here, ask before you invent it.
           </p>
           <div className="flex flex-wrap items-center gap-3.5">

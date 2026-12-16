@@ -8,9 +8,9 @@
   --line: #ddd7cb;
   --wash: #eae5da;
   --accent: #e8501f;
-  --sans: var(--font-instrument-sans), system-ui, -apple-system, 'Segoe UI',
+  --sans: var(--font-space-grotesk), system-ui, -apple-system, 'Segoe UI',
     sans-serif;
-  --mono: var(--font-jetbrains-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+  --mono: var(--font-ibm-plex-mono), ui-monospace, 'SF Mono', Menlo, monospace;
   color-scheme: light;
   box-sizing: border-box;
   min-height: 100dvh;

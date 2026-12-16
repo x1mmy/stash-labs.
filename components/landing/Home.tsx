@@ -453,13 +453,13 @@ export function Products() {
                 <span>01 · Live</span>
               </div>
               <div className="flex flex-col gap-3.5">
-                <h3 className="m-0 font-wordmark text-[clamp(44px,5.4vw,76px)] font-extrabold leading-[.95] tracking-[-.04em]">
+                <h3 className="m-0 font-display text-[clamp(44px,5.4vw,76px)] font-bold leading-[.95] tracking-[-.04em]">
                   TimeTally
                 </h3>
                 <span className="inline-flex items-center gap-[7px] text-sm text-ink-2">
                   by
                   <Mark className="h-3.5 w-3.5" />
-                  <span className="font-wordmark font-extrabold tracking-[-.03em] text-ink">
+                  <span className="font-display font-bold tracking-[-.03em] text-ink">
                     stash
                     <span className="ml-[.24em] font-normal">labs</span>
                   </span>

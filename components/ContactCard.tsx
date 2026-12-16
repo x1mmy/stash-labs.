@@ -1,5 +1,5 @@
 import { ContactCardActions } from '@/components/ContactCardActions';
-import { Mark } from '@/components/Wordmark';
+import { Mark, WordmarkText } from '@/components/Wordmark';
 import { CARD } from '@/lib/card';
 
 const rowClass = 'flex justify-between gap-4 border-t border-line py-3';
@@ -13,10 +13,9 @@ export function ContactCard() {
 
       <div className="flex items-center gap-3.5 text-ink">
         <Mark className="h-11 w-11" />
-        <h1 className="m-0 inline-flex items-baseline font-wordmark text-[34px] font-extrabold leading-none tracking-[-.04em]">
-          stash
-          <span className="ml-[.24em] font-normal tracking-[-.02em]">labs</span>
-          <span className="sr-only">contact card</span>
+        <h1 className="m-0 inline-flex items-baseline text-[34px] leading-none">
+          <WordmarkText />
+          <span className="sr-only">Stash Labs contact card</span>
         </h1>
       </div>
 

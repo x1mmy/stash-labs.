@@ -1,14 +1,6 @@
 import type { Metadata } from 'next';
-import { Instrument_Sans } from 'next/font/google';
 import { SignsChecklist } from './SignsChecklist';
 import styles from './signs.module.css';
-
-const instrumentSans = Instrument_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-instrument-sans',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'Signs Checklist | Stash Labs',
@@ -19,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function SignsPage() {
   return (
-    <div className={`${styles.root} ${instrumentSans.variable}`}>
+    <div className={styles.root}>
       <SignsChecklist />
     </div>
   );
