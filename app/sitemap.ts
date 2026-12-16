@@ -22,5 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CASE_STUDIES.map((c) => page(c.path, 0.7)),
     page('/questions', 0.7),
     ...QUESTIONS.map((x) => page(x.path, 0.6)),
+    page('/card', 0.4),
   ];
 }

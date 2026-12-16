@@ -47,7 +47,8 @@ export default function QuestionsPage() {
           </div>
         </section>
         <section data-plate="surface" className="border-b border-line bg-surface">
-          <ol className="shell m-0 list-none py-[clamp(40px,5vw,72px)]">
+          <div className="shell py-[clamp(40px,5vw,72px)]">
+          <ol className="m-0 list-none p-0">
             {QUESTIONS.map((x) => (
               <li key={x.slug} className="border-t border-line first:border-t-0">
                 <a
@@ -62,6 +63,7 @@ export default function QuestionsPage() {
               </li>
             ))}
           </ol>
+          </div>
         </section>
         <BookSection />
       </main>
