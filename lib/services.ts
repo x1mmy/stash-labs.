@@ -10,7 +10,11 @@ export type Service = {
   intro: string;
   points: string[];
   /** Hairline figure beside the hero. */
-  figure: 'branches' | 'loupe' | 'query';
+  figure: 'branches' | 'loupe' | 'query' | 'riffle';
+  /** Common jobs the service covers, as [name, what happens]. */
+  examples?: { h2: string; items: readonly (readonly [string, string])[] };
+  /** Show another service's case study when this one has none of its own. */
+  proofFrom?: string;
   /** One real job, as a diff: '-' steps the fix removes, '+' steps it adds. */
   job: {
     h2: string;
@@ -100,7 +104,7 @@ export const SERVICES: Service[] = [
     faq: [
       [
         'How much does custom software cost for a small business?',
-        "It depends on what it has to do, so we don't guess. The Hours Check report shows what the fix is worth to you, then we quote a fixed price before anything is built.",
+        'Builds start at $1,500 plus GST and usually run to about $3,000 plus GST, quoted as a fixed price before we start. After that, keeping it running is usually $250 to $350 a month plus GST, depending on what we build.',
       ],
       [
         'When is custom software worth it?',
@@ -160,6 +164,80 @@ export const SERVICES: Service[] = [
       [
         'Do you do SEO?',
         "Yes. Every site we build is set up so Google can read it properly, and we can help with SEO after launch. Nobody can promise a ranking, so we don't.",
+      ],
+      DATA_FAQ,
+    ],
+  },
+  {
+    // The one page that says "automation": it is the word people search for. Everywhere else says business systems.
+    slug: 'business-automation',
+    name: 'Business automation',
+    title: 'Business Automation Services, Western Sydney | Stash Labs',
+    description:
+      'Business automation services in Sydney. We set up your tools so quotes, invoices and timesheets stop being retyped. Builds from $1,500 plus GST.',
+    h1: 'Business automation for Sydney small businesses.',
+    intro:
+      'Automation means the repeat admin gets done without someone remembering to do it. We come on site, find the jobs your team does by hand every week, and set up the tools you already pay for to do them.',
+    points: [
+      'Works with the software you already use',
+      'Builds usually run from $1,500 to about $3,000 plus GST, quoted as a fixed price first',
+      'Documented, and running in accounts you own',
+    ],
+    figure: 'riffle',
+    proofFrom: 'custom-software',
+    examples: {
+      h2: 'What small businesses automate first.',
+      items: [
+        ['Quotes and follow-ups', 'An enquiry comes in and the details are ready to quote. If the customer goes quiet, a follow-up goes out.'],
+        ['Invoicing', 'The job is marked done and the invoice is drafted from the details you already have, ready for someone to check.'],
+        ['Chasing late payments', 'Reminders go out when an invoice is overdue, so nobody has to remember who still owes you.'],
+        ['Timesheets and payroll', 'Staff clock on, and hours, breaks and weekend rates are worked out before payroll starts.'],
+        ['New enquiries', 'A website form lands in the tool your team works from, not in one person\'s inbox.'],
+        ['Weekly reports', 'The numbers you copy into a spreadsheet each week are pulled together for you.'],
+        ['One place for your data', 'Jobs, customers and money tracked in one system, not across spreadsheets that never quite match.'],
+        ['Google reviews', 'When a job is finished, the customer gets a message with your review link, so asking never gets forgotten.'],
+      ],
+    },
+    job: {
+      h2: 'Done, without the chasing.',
+      title: 'A finished job, through to paid',
+      caption: 'A worked example, not a client.',
+      steps: [
+        [' ', 'Job marked done'],
+        ['-', 'Someone texts the office to say it is finished'],
+        ['-', 'Invoice typed up from the job sheet'],
+        ['-', 'Someone checks the bank to see who has paid'],
+        ['-', 'Reminder written by hand, if anyone remembers'],
+        ['+', 'Invoice drafted from the job, ready to check'],
+        ['+', 'Reminder sent when the invoice is overdue'],
+        [' ', 'You get paid'],
+      ],
+    },
+    faq: [
+      [
+        'What is business automation?',
+        'Setting up your software so a repeat job happens without someone doing it by hand. A finished job drafts its own invoice, or a late payer gets a reminder without anyone writing it.',
+      ],
+      [
+        'How much does business automation cost?',
+        'Builds start at $1,500 plus GST and usually run to about $3,000 plus GST, quoted as a fixed price before we start. After that, keeping it running is usually $250 to $350 a month plus GST, depending on what we set up.',
+      ],
+      [
+        'What is the monthly fee for?',
+        'Usually $250 to $350 a month plus GST, for keeping it running. We watch over what we set up, fix it when something stops working, and change it when the business changes.',
+      ],
+      ['Do we have to switch software?', "Almost never. We work with what you've got."],
+      [
+        'Which jobs should we automate first?',
+        'The ones that happen every week and follow the same steps each time. The free Hours Check finds them and puts a dollar figure on each, so you start with the one worth the most.',
+      ],
+      [
+        'Can our timesheets go straight into Xero?',
+        'Yes. Xero lets other software create timesheets in its payroll, so approved hours can arrive as drafts for you to check. If a direct link is more than you need, we lay the totals out ready to copy across.',
+      ],
+      [
+        'Will automation replace our staff?',
+        'That is not what we set it up for. It takes the retyping and chasing off the people you have, so they can get on with the work.',
       ],
       DATA_FAQ,
     ],

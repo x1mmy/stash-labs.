@@ -7,13 +7,15 @@ import { llmsTxt, markdownDecision } from './agent.ts';
 test('each service page is search-ready', () => {
   assert.deepEqual(
     SERVICES.map((s) => s.slug),
-    ['business-systems', 'custom-software', 'websites']
+    ['business-systems', 'custom-software', 'websites', 'business-automation']
   );
   for (const s of SERVICES) {
     assert.ok(s.title.length <= 60 && /Western Sydney/.test(s.title), s.title);
     assert.ok(s.description.length <= 155, `${s.slug} description ${s.description.length}`);
     assert.ok(s.points.length === 3 && s.faq.length >= 3, s.slug);
-    assert.doesNotMatch(JSON.stringify(s), /!|seamless|automation/i);
+    assert.doesNotMatch(JSON.stringify(s), /!|seamless/i);
+    // "Automation" is a search word for its own page only.
+    if (s.slug !== 'business-automation') assert.doesNotMatch(JSON.stringify(s), /automation/i);
   }
 });
 

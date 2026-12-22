@@ -211,7 +211,7 @@ export function serviceMarkdown(s: Service): string {
 ${s.intro}
 
 ${s.points.map((p) => `- ${p}`).join('\n')}
-
+${s.examples ? `\n## ${s.examples.h2}\n\n${s.examples.items.map(([name, what]) => `- ${name}: ${what}`).join('\n')}\n` : ''}
 ## Questions
 
 ${s.faq.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
