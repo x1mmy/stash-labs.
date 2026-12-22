@@ -20,7 +20,7 @@ export const HOME_FAQ: Faq[] = [
   ],
   [
     'How much does custom software cost for a small business?',
-    "It depends on what it has to do, so we don't guess. The Hours Check report shows what the fix is worth to you, then we quote a fixed price before anything is built.",
+    'Builds start at $1,500 plus GST and usually run to about $3,000 plus GST, quoted as a fixed price before we start. After that, keeping it running is usually $250 to $350 a month plus GST, depending on what we build.',
   ],
   [
     'Do you build websites?',

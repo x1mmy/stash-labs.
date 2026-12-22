@@ -1,6 +1,6 @@
 /**
  * Long answers to the questions people ask before they book. One page each at /questions/<slug>,
- * linked from the short FAQ answers on the home and service pages. Facts only: no prices, no promises.
+ * linked from the short FAQ answers on the home and service pages. Facts only, no promises. Prices are the range Zimraan set in Dec 2026.
  */
 export type Question = {
   slug: string;
@@ -13,7 +13,7 @@ export type Question = {
   answer: string;
   sections: readonly { h2: string; body: readonly string[] }[];
   /** The service the answer leads to. */
-  service: 'business-systems' | 'custom-software' | 'websites';
+  service: 'business-systems' | 'custom-software' | 'websites' | 'business-automation';
   /** Short FAQ questions elsewhere on the site that this page answers in full. */
   asked: readonly string[];
 };
@@ -26,15 +26,21 @@ export const QUESTIONS: readonly Question[] = [
     q: 'How much does custom software cost for a small business in Sydney?',
     title: 'How Much Does Custom Software Cost for a Small Business? | Stash Labs',
     description:
-      'What sets the price of custom software for a Sydney small business, how a fixed quote works, and how to know it is worth it before anything is built.',
+      'Builds usually run from $1,500 to about $3,000, then $250 to $350 a month, all plus GST. What sets the price, and how to know it is worth it.',
     answer:
-      "It depends on what the software has to do, so we don't put a number on it before we've seen the work. We watch how the job gets done, put a dollar figure on the hours it costs you, then quote a fixed price in writing. You know the cost and what it saves before anything is built.",
+      'Our builds start at $1,500 and usually run to about $3,000, then $250 to $350 a month to keep it running, all plus GST. Where you land depends on what the software has to do. We quote a fixed price in writing, so you know the cost before anything is built.',
     sections: [
       {
         h2: 'What sets the price',
         body: [
           'Most of the cost is in how many steps the software takes over and how many other tools it has to talk to. A screen that replaces one paper form is a small job. Something that takes a timesheet, works out breaks and weekend rates, and hands totals to payroll is bigger.',
           'Software that fits one job your team does every day is usually smaller than people expect. It does that one job, connects to the tools you already run, and leaves everything else alone.',
+        ],
+      },
+      {
+        h2: 'What the monthly fee covers',
+        body: [
+          'Usually $250 to $350 a month plus GST. We keep it running, fix it when something stops working and change it when the business changes. The fee depends on how much we set up and how many tools it connects, so we put it in the same written quote as the build.',
         ],
       },
       {
@@ -53,7 +59,11 @@ export const QUESTIONS: readonly Question[] = [
       },
     ],
     service: 'custom-software',
-    asked: ['How much does custom software cost for a small business?', 'What does it cost?'],
+    asked: [
+      'How much does custom software cost for a small business?',
+      'What does it cost?',
+      'How much does business automation cost?',
+    ],
   }),
   q({
     slug: 'when-is-custom-software-worth-it',
@@ -86,6 +96,46 @@ export const QUESTIONS: readonly Question[] = [
     ],
     service: 'custom-software',
     asked: ['When is custom software worth it?'],
+  }),
+  q({
+    slug: 'timesheets-into-xero',
+    q: 'How do we get timesheets into Xero without retyping them?',
+    title: 'Get Timesheets Into Xero Without Retyping | Stash Labs',
+    description:
+      'Two ways to stop typing staff hours into Xero payroll: a direct link that creates draft timesheets, or totals laid out ready to copy. How to pick one.',
+    answer:
+      'Collect the hours digitally, then send them to Xero through a direct link. Xero lets other software create timesheets in its payroll, so hours can arrive as drafts for you to check. For a small team, a clean summary you copy across can be enough.',
+    sections: [
+      {
+        h2: 'Start with how the hours are collected',
+        body: [
+          'If hours start on paper or in a text message, someone has to type them at least once. Staff clocking on and off from a phone or a shared tablet fixes that first. The hours, breaks and weekend rates can then be worked out before anything goes near Xero.',
+          'That is the part we built for Trims Fresh in Merrylands. Staff clock on with a PIN, and Cathy Trimboli, who runs payroll, gets a couple of hours back at the end of every week.',
+        ],
+      },
+      {
+        h2: 'Option one: a direct link to Xero',
+        body: [
+          'The timesheet system sends each person\'s hours to Xero payroll as a draft timesheet. Each person and each pay rate has to be matched to the right one in Xero, which is done once when it is set up.',
+          'Someone still checks the drafts before the pay run. The typing goes, the check stays.',
+        ],
+      },
+      {
+        h2: 'Option two: totals ready to copy',
+        body: [
+          'One screen shows each person\'s ordinary, Saturday and Sunday hours for the pay period, in the order you enter them. You copy the totals into Xero.',
+          'It costs less to build and there is less to look after. With a handful of staff it may be all you need.',
+        ],
+      },
+      {
+        h2: 'Which one to pick',
+        body: [
+          'It comes down to how many people you pay and how often. The free Hours Check times how long payroll takes you now, so you can compare that with the cost of the fix. If a timesheet app you can buy already links to Xero and suits your team, the report will say so.',
+        ],
+      },
+    ],
+    service: 'business-automation',
+    asked: ['Can our timesheets go straight into Xero?'],
   }),
   q({
     slug: 'do-we-have-to-switch-software',

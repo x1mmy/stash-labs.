@@ -19,6 +19,7 @@ const NAV = [
 const FIGURE_LABEL: Record<Service['figure'], string> = {
   branches: 'A commit graph: the tools you already pay for, patched together',
   loupe: 'A magnifying glass over one job',
+  riffle: 'A box of index cards flicking past: the paperwork nobody has to do by hand',
   query: 'A question mark that turns toward you, like someone searching',
 };
 
@@ -65,7 +66,7 @@ function JobDiff({ job }: { job: Service['job'] }) {
 
 export function ServicePage({ slug }: { slug: string }) {
   const s: Service = SERVICES.find((x) => x.slug === slug)!;
-  const caseStudy = caseStudyForService(slug);
+  const caseStudy = caseStudyForService(s.proofFrom ?? slug);
   const proof = caseStudy?.quote?.text ?? caseStudy?.summary;
   return (
     <>
@@ -75,7 +76,7 @@ export function ServicePage({ slug }: { slug: string }) {
           <div className="shell grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center gap-[clamp(32px,5vw,80px)] py-[clamp(56px,7vw,96px)] max-[860px]:grid-cols-1">
             <div className="flex flex-col gap-7">
               <div className="font-mono text-xs uppercase tracking-[.08em] text-ink-2">
-                {s.name} · Western Sydney engineers, on site
+                {s.name} · Sydney engineers, on site
               </div>
               <h1 className="m-0 text-balance font-display text-[clamp(36px,4.8vw,62px)] font-medium leading-[1.04] tracking-[-.035em]">
                 {s.h1.replace(/\.$/, '')}
@@ -123,6 +124,24 @@ export function ServicePage({ slug }: { slug: string }) {
           </div>
         </section>
 
+        {s.examples && (
+          <section data-plate="bg" className="border-b border-line">
+            <div className="shell flex flex-col gap-[clamp(28px,4vw,48px)] py-[clamp(64px,8vw,112px)]">
+              <h2 className={h2}>{s.examples.h2}</h2>
+              <div className="grid grid-cols-2 gap-x-[clamp(32px,5vw,80px)] border-b border-line max-[860px]:grid-cols-1">
+                {s.examples.items.map(([name, what]) => (
+                  <div key={name} className="border-t border-line py-[22px]">
+                    <h3 className="m-0 mb-1.5 font-display text-[clamp(19px,1.8vw,23px)] font-medium leading-[1.25] tracking-[-.01em]">
+                      {name}
+                    </h3>
+                    <p className="m-0 max-w-[52ch] text-ink-2">{what}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {caseStudy && proof && (
           <section data-plate="bg" className="border-b border-line">
             <div className="shell flex max-w-[980px] flex-col gap-7 py-[clamp(64px,8vw,112px)]">
@@ -163,9 +182,9 @@ export function ServicePage({ slug }: { slug: string }) {
               </div>
               <p className="m-0 mt-8 text-ink-2">
                 Also see{' '}
-                {SERVICES.filter((x) => x.slug !== s.slug).map((x, i) => (
+                {SERVICES.filter((x) => x.slug !== s.slug).map((x, i, others) => (
                   <span key={x.slug}>
-                    {i > 0 && ' and '}
+                    {i > 0 && (i === others.length - 1 ? ' and ' : ', ')}
                     <a href={`/${x.slug}`} className="border-b border-line-strong text-ink hover:border-ink">
                       {x.name.toLowerCase()}
                     </a>

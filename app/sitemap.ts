@@ -5,7 +5,7 @@ import { QUESTIONS } from '../lib/questions.ts';
 
 const baseUrl = 'https://www.stashlabs.com.au';
 /** Bump when page content changes. A build-time date tells Google every page changed on every deploy. */
-const CONTENT_UPDATED = '2026-12-16';
+const CONTENT_UPDATED = '2026-12-22';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, priority: number) => ({
